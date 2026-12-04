@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+__pycache__/
+TestResults/
+release/
+# per werkzeuge/python-einbetten.sh reproduzierbar erzeugt (nicht im Repo):
+python-laufzeit/
+downloads/
+.venv/

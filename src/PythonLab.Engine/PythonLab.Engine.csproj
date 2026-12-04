@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PythonLab.Engine</RootNamespace>
+    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Inhalte\Lektionen.json" LogicalName="PythonLab.Lektionen.json" />
+    <EmbeddedResource Include="Inhalte\FreieAufgaben.json" LogicalName="PythonLab.FreieAufgaben.json" />
+    <EmbeddedResource Include="Python\ausfuehren.py" LogicalName="PythonLab.Python.ausfuehren.py" />
+    <EmbeddedResource Include="Python\jedi_dienst.py" LogicalName="PythonLab.Python.jedi_dienst.py" />
+  </ItemGroup>
+</Project>

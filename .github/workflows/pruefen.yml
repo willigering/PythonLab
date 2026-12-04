@@ -1,0 +1,26 @@
+name: Prüfen
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: App bauen
+        run: dotnet build src/PythonLab/PythonLab.csproj -c Release -p:EnableWindowsTargeting=true
+      - name: Python mit Jedi für die Tests
+        run: |
+          python3 -m venv /tmp/py && /tmp/py/bin/pip install jedi==0.20.1 parso==0.8.7
+          echo "PYTHONLAB_PYTHON=/tmp/py/bin/python" >> "$GITHUB_ENV"
+      - name: Tests ausführen
+        run: dotnet test tests/PythonLab.Tests/PythonLab.Tests.csproj -c Release

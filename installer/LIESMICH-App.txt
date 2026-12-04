@@ -1,0 +1,27 @@
+PythonLab - Der interaktive Python-Trainer
+Version 0.1.0 (Prototyp) · Entwickelt von Willi Gering · Gering Digital
+
+1. Diesen Ordner entpacken (nicht direkt aus der ZIP starten).
+   Der Unterordner "python" gehört dazu - er enthält das mitgelieferte Python.
+2. PythonLab.exe doppelklicken. Python muss NICHT installiert sein.
+3. Falls Windows SmartScreen warnt: Prüfe Downloadquelle und SHA-256-Prüfsumme.
+   Die Anwendung ist derzeit nicht digital signiert. Sicherheitswarnungen nicht ungeprüft umgehen.
+
+Tasten: F5 ausführen, Umschalt+F5 stoppen, F6 Übung prüfen, Strg+S speichern,
+Kürzel + Tab Tab = Codeausschnitt (pr, for, if, def, while ...).
+Fortschritt: %AppData%\PythonLab\fortschritt.json (getrennt von SharpLab).
+Mehrere Rechner: Einstellungen > Lernstand > "Ordner wählen…" oder "OneDrive verwenden".
+Der Lernstand liegt dann in <Ordner>\PythonLab\fortschritt.json; Einstellungen bleiben lokal.
+
+Feedback: Knopf "Feedback" unten in der linken Leiste (geht an Gering Digital).
+
+© 2026 Willi Gering, Gering Digital
+PythonLab steht unter der MIT-Lizenz (siehe LICENSE).
+
+Lizenzen der mitgelieferten Komponenten Dritter (Python/CPython, Jedi, parso, AvalonEdit,
+JetBrains Mono, .NET): siehe THIRD-PARTY-NOTICES.txt (in der App: Einstellungen > Über > "Lizenzen").
+
+Sicherheit: Dein Python-Code läuft als eigener Prozess mit deinen Benutzerrechten, nicht in einer
+isolierten Sandbox. Nur vertrauenswürdigen Code ausführen.
+Feedback wird nur auf deinen Klick gesendet; ein Fehlerprotokoll nur bei ausdrücklicher Auswahl.
+Es kann persönliche Informationen enthalten. Datenschutz: https://geringdigital.de/datenschutz.php

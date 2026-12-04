@@ -1,0 +1,227 @@
+{
+ "stages": [
+  {
+   "number": 1,
+   "title": "Grundlagen"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "l01",
+   "title": "Dein erstes Programm",
+   "stage": 1,
+   "intro": "Jedes Programm fängt klein an: Du lässt den Computer Text ausgeben. Das ist der erste Schritt zu allem anderen.",
+   "explanation": "## Text ausgeben\nMit `print(\"...\")` schreibst du eine Zeile in das Ausgabefenster (die **Konsole**).\n\n- `print` heißt „drucke“ – gemeint ist: zeig es in der Konsole an.\n- Was ausgegeben werden soll, steht in **runden Klammern** `( )` direkt hinter `print`.\n- Text steht in **Anführungszeichen**: `\"Hallo\"` oder `'Hallo'`. So einen Text nennt man **String**.\n- Jeder `print`-Befehl schreibt eine eigene Zeile. Ein leeres `print()` macht eine **Leerzeile**.\n\n## Mehrere Werte\nDu kannst `print` mehrere Werte geben, getrennt durch Kommas. Python setzt dann automatisch ein Leerzeichen dazwischen: `print(\"Ich bin\", 31, \"Jahre alt.\")`\n\n## Rechnen\nPython kann rechnen: `+` plus, `-` minus, `*` mal, `/` geteilt. Steht eine Rechnung **ohne** Anführungszeichen in `print`, gibt Python das Ergebnis aus: `print(7 * 6)` zeigt `42`.\n\n## Kommentare\nAlles hinter einer Raute `#` ist ein **Kommentar**. Python ignoriert ihn – er ist eine Notiz für Menschen.\n\n## Groß- und Kleinschreibung\nPython unterscheidet Groß- und Kleinbuchstaben! `print` ist richtig, `Print` oder `PRINT` kennt Python nicht.\n\n## Einrückung\nIn Python zählt der Abstand am Zeilenanfang. Deine Befehle in dieser Lektion stehen alle ganz links – ohne Leerzeichen davor.",
+   "example": "# Mein erstes Python-Programm\nprint(\"Hallo, Welt!\")\nprint(\"Ich lerne Python.\")\nprint()\nprint(\"Ein Tag hat\", 24, \"Stunden.\")\nprint(7 * 6)\n",
+   "exampleInput": [],
+   "note": "Klick auf „Ausführen“ (oder drück F5), um den Code laufen zu lassen. Ändere ruhig den Text und probier es nochmal!",
+   "quiz": [
+    {
+     "question": "Welche Zeile gibt Hallo in der Konsole aus?",
+     "options": [
+      "print(\"Hallo\")",
+      "Print(\"Hallo\")",
+      "print \"Hallo\"",
+      "echo(\"Hallo\")"
+     ],
+     "correct": 0,
+     "explanation": "print wird kleingeschrieben, und der Text steht in Klammern und Anführungszeichen."
+    },
+    {
+     "question": "Was gibt print(2 + 3) aus?",
+     "options": [
+      "2 + 3",
+      "5",
+      "23",
+      "Einen Fehler"
+     ],
+     "correct": 1,
+     "explanation": "Ohne Anführungszeichen rechnet Python die Aufgabe aus und gibt das Ergebnis 5 aus."
+    },
+    {
+     "question": "Wozu dient # in Python?",
+     "options": [
+      "Es beendet einen Befehl",
+      "Es startet einen Kommentar",
+      "Es gibt eine Zahl aus",
+      "Es macht eine Leerzeile"
+     ],
+     "correct": 1,
+     "explanation": "Alles hinter # ist ein Kommentar und wird von Python ignoriert."
+    }
+   ],
+   "exercises": [
+    {
+     "id": "l01a1",
+     "title": "Hallo, Welt!",
+     "task": "Schreib ein Programm, das diesen Gruß ausgibt:\n\n```\nHallo, Welt!\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "print(\"Hallo, Welt!\")\n",
+     "hint": "Schau dir das Beispiel oben in der Lektion an. Der Text kommt so in den Befehl, wie er später zu lesen sein soll.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Hallo, Welt!"
+      }
+     ],
+     "requirements": []
+    },
+    {
+     "id": "l01a2",
+     "title": "Zwei Zeilen",
+     "task": "Gib genau diese zwei Zeilen aus:\n\n```\nIch lerne Python.\nDas macht Spaß!\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "print(\"Ich lerne Python.\")\nprint(\"Das macht Spaß!\")\n",
+     "hint": "Jede Zeile der Ausgabe braucht einen eigenen Befehl.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Ich lerne Python.\nDas macht Spaß!"
+      }
+     ],
+     "requirements": []
+    },
+    {
+     "id": "l01a3",
+     "title": "Steckbrief",
+     "task": "Gib diesen Steckbrief aus:\n\n```\nName: Lena\nAlter: 31\nHobby: Gitarre\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "print(\"Name: Lena\")\nprint(\"Alter: 31\")\nprint(\"Hobby: Gitarre\")\n",
+     "hint": "Drei Zeilen Ausgabe – achte auf den Doppelpunkt und das Leerzeichen dahinter.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Name: Lena\nAlter: 31\nHobby: Gitarre"
+      }
+     ],
+     "requirements": []
+    },
+    {
+     "id": "l01a4",
+     "title": "Mit Abstand",
+     "task": "Gib diese drei Zeilen aus – die mittlere Zeile ist leer:\n\n```\nOben\n\nUnten\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "print(\"Oben\")\nprint()\nprint(\"Unten\")\n",
+     "hint": "Auch eine leere Zeile ist eine Zeile der Ausgabe. Schau in der Theorie nach, wie sie entsteht.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Oben\n\nUnten"
+      }
+     ],
+     "requirements": []
+    },
+    {
+     "id": "l01a5",
+     "title": "Ein Zitat",
+     "task": "Gib diesen Satz genau so aus, mit den Anführungszeichen:\n\n```\nSie sagte: \"Python ist super!\"\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "print('Sie sagte: \"Python ist super!\"')\n",
+     "hint": "Ein String kann mit \" oder mit ' beginnen. Was passiert, wenn das eine Zeichen im Text vorkommt?",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Sie sagte: \"Python ist super!\""
+      }
+     ],
+     "requirements": []
+    },
+    {
+     "id": "l01a6",
+     "title": "Sternen-Dreieck",
+     "task": "Gib ein Dreieck aus Sternen aus. Es hat vier Zeilen: Zeile 1 hat einen Stern, Zeile 2 zwei, Zeile 3 drei und Zeile 4 vier.\n\n```\n*\n**\n***\n****\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "print(\"*\")\nprint(\"**\")\nprint(\"***\")\nprint(\"****\")\n",
+     "hint": "Pro Zeile ein Befehl. Zähl die Sterne nach.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "*\n**\n***\n****"
+      }
+     ],
+     "requirements": []
+    },
+    {
+     "id": "l01a7",
+     "title": "Stunden im Jahr",
+     "task": "Ein Tag hat 24 Stunden. Gib aus, wie viele Stunden ein Jahr mit 365 Tagen hat. Die Zahl soll dein Programm selbst ausrechnen.",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "print(365 * 24)\n",
+     "hint": "Python rechnet mit +, -, * und /. Was steht in print, wenn nicht Text, sondern das Ergebnis erscheinen soll?",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "8760"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "365\\s*\\*\\s*24|24\\s*\\*\\s*365",
+       "message": "Lass das Programm die Zahl ausrechnen, statt sie selbst einzutippen."
+      }
+     ]
+    },
+    {
+     "id": "l01a8",
+     "title": "Ein ganzer Satz",
+     "task": "Gib diesen Satz aus. Die Zahl soll dein Programm selbst aus 365 Tagen mit je 24 Stunden ausrechnen:\n\n```\nEin Jahr hat 8760 Stunden.\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "print(\"Ein Jahr hat\", 365 * 24, \"Stunden.\")\n",
+     "hint": "print kann mehrere Werte nacheinander ausgeben. Schau dir in der Theorie an, wie sie getrennt werden.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "Ein Jahr hat 8760 Stunden."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "365\\s*\\*\\s*24|24\\s*\\*\\s*365",
+       "message": "Lass das Programm die Zahl ausrechnen, statt sie selbst einzutippen."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Argument",
+   "explanation": "Ein Wert, den man einer Funktion in den Klammern mitgibt. Mehrere Argumente trennt ein Komma.",
+   "example": "print(\"Alter:\", 31)"
+  },
+  {
+   "term": "Funktion",
+   "explanation": "Ein Befehl mit Namen, den man mit runden Klammern aufruft, z. B. print(...).",
+   "example": "print()"
+  },
+  {
+   "term": "Kommentar",
+   "explanation": "Notiz im Code hinter #. Python ignoriert sie.",
+   "example": "# Das ist ein Kommentar"
+  },
+  {
+   "term": "Konsole",
+   "explanation": "Das Textfenster, in dem die Ausgaben deines Programms erscheinen.",
+   "example": ""
+  },
+  {
+   "term": "print",
+   "explanation": "Eingebaute Funktion, die Werte in der Konsole ausgibt – jeder Aufruf in einer eigenen Zeile.",
+   "example": "print(\"Hallo\")"
+  },
+  {
+   "term": "String",
+   "explanation": "Ein Text. Er steht in Anführungszeichen, entweder \" oder '.",
+   "example": "\"Hallo, Welt!\""
+  }
+ ]
+}
