@@ -18,5 +18,6 @@
     <!-- Fortschritt.cs hängt nicht von WPF ab: direkt mitkompilieren, um das Laden alter Dateien zu testen. -->
     <Compile Include="..\..\src\PythonLab\Fortschritt.cs" Link="App\Fortschritt.cs" />
     <Compile Include="..\..\src\PythonLab\Speicherort.cs" Link="App\Speicherort.cs" />
+    <Compile Include="..\..\src\PythonLab\Erfolge.cs" Link="App\Erfolge.cs" />
   </ItemGroup>
 </Project>

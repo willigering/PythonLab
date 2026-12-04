@@ -1,8 +1,3 @@
-PythonLab 0.1.0 (Prototyp)
+PythonLab 0.1.1
 
-- Erster Prototyp des Python-Ablegers von SharpLab.
-- Mitgeliefertes Python 3.13 – auf dem Rechner muss nichts installiert sein.
-- Lektion 1 „Dein erstes Programm“ mit Theorie und 8 Übungen.
-- Autovervollständigung (Jedi) mit deinen eigenen Variablen, Codeausschnitte mit Kürzel + Tab Tab.
-- input() funktioniert direkt in der Konsole; verständliche Fehlermeldungen.
-- KI-Hilfe: gestufte Hinweise, Lösung auf Wunsch, „Aufgabe erklären (KI)“.
+- Erfolge werden nicht mehr fälschlich freigeschaltet. Stufen ohne Lektionen gelten nicht als abgeschlossen; bereits falsch angezeigte Erfolge verschwinden beim nächsten Start von selbst.
