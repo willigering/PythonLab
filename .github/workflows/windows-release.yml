@@ -52,9 +52,8 @@ jobs:
       - name: Windows-Release veröffentlichen
         if: steps.version.outputs.exists != 'true'
         run: |
-          # Versionen 0.x sind Vorabversionen: nicht „Latest“, vom Auto-Update (/releases/latest) nicht angeboten.
-          FLAGS="--latest"; [[ "$RELEASE_TAG" == v0.* ]] && FLAGS="--prerelease --latest=false"
-          { head -n 1 Versionshinweise.txt | sed 's/$//'; echo; echo "Vorabversion / Prototyp."; tail -n +2 Versionshinweise.txt; echo; echo "SHA-256:"; cat release/PythonLab-Windows.zip.sha256 release/PythonLab-Setup.exe.sha256; } > release/Versionshinweise-Release.txt
+          FLAGS="--latest"
+          { head -n 1 Versionshinweise.txt | sed 's/$//'; echo; tail -n +2 Versionshinweise.txt; echo; echo "SHA-256:"; cat release/PythonLab-Windows.zip.sha256 release/PythonLab-Setup.exe.sha256; } > release/Versionshinweise-Release.txt
           gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" --title "PythonLab ${RELEASE_TAG#v}" \
             --notes-file release/Versionshinweise-Release.txt $FLAGS \
             release/PythonLab-Windows.zip release/PythonLab-Windows.zip.sha256 \
