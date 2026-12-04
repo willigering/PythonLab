@@ -2,6 +2,10 @@ name: PythonLab Windows-Release
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - src/PythonLab/PythonLab.csproj
 
 permissions:
   contents: write
