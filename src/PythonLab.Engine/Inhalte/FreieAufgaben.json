@@ -1,1 +1,2746 @@
-{"levels": []}
+{
+ "levels": [
+  {
+   "id": "leicht",
+   "title": "Leicht",
+   "description": "Kurze Aufgaben zum Aufwärmen: Ausgaben, Rechnen, Eingaben und erste Entscheidungen.",
+   "exercises": [
+    {
+     "id": "fl01",
+     "title": "Haus aus Zeichen",
+     "topic": "Ausgabe",
+     "task": "Zeichne dieses kleine Haus Zeile für Zeile in die Konsole:\n\n```\n  /\\\n /  \\\n/____\\\n|    |\n|_[]_|\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "print(\"  /\\\\\")\nprint(\" /  \\\\\")\nprint(\"/____\\\\\")\nprint(\"|    |\")\nprint(\"|_[]_|\")\n",
+     "hint": "Der Backslash hat in Python-Texten eine Sonderbedeutung. Überleg, wie du ihn als ganz normales Zeichen ausgibst.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "  /\\\n /  \\\n/____\\\n|    |\n|_[]_|"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl02",
+     "title": "Blick in die Zukunft",
+     "topic": "Eingabe & Rechnen",
+     "task": "Das Programm liest ein Geburtsjahr ein und verrät, wie alt die Person im Jahr 2030 wird.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n2010  →  Im Jahr 2030 wirst du 20 Jahre alt.\n1985  →  Im Jahr 2030 wirst du 45 Jahre alt.\n2024  →  Im Jahr 2030 wirst du 6 Jahre alt.\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "jahr = int(input(\"Geburtsjahr: \"))\nprint(f\"Im Jahr 2030 wirst du {2030 - jahr} Jahre alt.\")\n",
+     "hint": "Eingaben kommen als Text an. Zum Rechnen brauchst du daraus erst eine Zahl.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "2010"
+       ],
+       "expected": "Im Jahr 2030 wirst du 20 Jahre alt."
+      },
+      {
+       "input": [
+        "1985"
+       ],
+       "expected": "Im Jahr 2030 wirst du 45 Jahre alt."
+      },
+      {
+       "input": [
+        "2024"
+       ],
+       "expected": "Im Jahr 2030 wirst du 6 Jahre alt."
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": [
+      "j = int(input())\nprint(f\"Im Jahr 2030 wirst du {2026 - j} Jahre alt.\")\n"
+     ]
+    },
+    {
+     "id": "fl03",
+     "title": "Pizza für alle",
+     "topic": "Rechnen",
+     "task": "Eine Pizza hat 8 Stücke. Das Programm liest die Anzahl der Pizzen und dann die Anzahl der Personen ein. Alle bekommen gleich viele ganze Stücke, der Rest bleibt übrig.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n3, 10  →  Pro Person: 2 Stücke / Übrig: 4 Stücke\n4, 8  →  Pro Person: 4 Stücke / Übrig: 0 Stücke\n1, 3  →  Pro Person: 2 Stücke / Übrig: 2 Stücke\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "pizzen = int(input(\"Pizzen: \"))\npersonen = int(input(\"Personen: \"))\nstuecke = pizzen * 8\nprint(f\"Pro Person: {stuecke // personen} Stücke\")\nprint(f\"Übrig: {stuecke % personen} Stücke\")\n",
+     "hint": "Erst die Gesamtzahl der Stücke, dann gerecht teilen. Was nicht aufgeht, ist der Rest.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3",
+        "10"
+       ],
+       "expected": "Pro Person: 2 Stücke\nÜbrig: 4 Stücke"
+      },
+      {
+       "input": [
+        "4",
+        "8"
+       ],
+       "expected": "Pro Person: 4 Stücke\nÜbrig: 0 Stücke"
+      },
+      {
+       "input": [
+        "1",
+        "3"
+       ],
+       "expected": "Pro Person: 2 Stücke\nÜbrig: 2 Stücke"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl04",
+     "title": "Achterbahn",
+     "topic": "Entscheidungen",
+     "task": "Mitfahren darf, wer mindestens 140 cm groß und mindestens 10 Jahre alt ist. Das Programm liest Größe (cm) und Alter ein. Ist beides erfüllt, kommt „Viel Spaß!“. Sonst nennt es den ersten Grund: zuerst wird die Größe geprüft („Leider zu klein.“), dann das Alter („Leider zu jung.“).\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n150, 12  →  Viel Spaß!\n130, 12  →  Leider zu klein.\n145, 8  →  Leider zu jung.\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "groesse = int(input(\"Größe in cm: \"))\nalter = int(input(\"Alter: \"))\nif groesse < 140:\n    print(\"Leider zu klein.\")\nelif alter < 10:\n    print(\"Leider zu jung.\")\nelse:\n    print(\"Viel Spaß!\")\n",
+     "hint": "Prüf die Bedingungen in der genannten Reihenfolge.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "150",
+        "12"
+       ],
+       "expected": "Viel Spaß!"
+      },
+      {
+       "input": [
+        "130",
+        "12"
+       ],
+       "expected": "Leider zu klein."
+      },
+      {
+       "input": [
+        "145",
+        "8"
+       ],
+       "expected": "Leider zu jung."
+      },
+      {
+       "input": [
+        "120",
+        "7"
+       ],
+       "expected": "Leider zu klein."
+      },
+      {
+       "input": [
+        "140",
+        "10"
+       ],
+       "expected": "Viel Spaß!"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl05",
+     "title": "Sternenreihe",
+     "topic": "Schleifen",
+     "task": "Das Programm liest eine Zahl n ein und gibt n Sterne in einer einzigen Zeile aus, links und rechts eingerahmt von je einem senkrechten Strich (siehe Beispiele).\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n5  →  |*****|\n1  →  |*|\n12  →  |************|\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"Anzahl: \"))\nprint(\"|\" + \"*\" * n + \"|\")\n",
+     "hint": "Texte lassen sich vervielfachen – oder du baust die Zeile Stern für Stern auf.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "|*****|"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "|*|"
+      },
+      {
+       "input": [
+        "12"
+       ],
+       "expected": "|************|"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl06",
+     "title": "Parkhaus",
+     "topic": "Rechnen",
+     "task": "Im Parkhaus kostet die erste angefangene Stunde 2 Euro, jede weitere 1.50 Euro. Mehr als 10 Euro am Tag kostet es nie. Das Programm liest die Parkdauer in ganzen Stunden (mindestens 1) ein und gibt die Gebühr mit zwei Nachkommastellen aus.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n1  →  Parkgebühr: 2.00 Euro\n3  →  Parkgebühr: 5.00 Euro\n6  →  Parkgebühr: 9.50 Euro\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "stunden = int(input(\"Stunden: \"))\npreis = 2 + (stunden - 1) * 1.5\nif preis > 10:\n    preis = 10\nprint(f\"Parkgebühr: {preis:.2f} Euro\")\n",
+     "hint": "Rechne den Preis aus und deckle ihn danach.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Parkgebühr: 2.00 Euro"
+      },
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "Parkgebühr: 5.00 Euro"
+      },
+      {
+       "input": [
+        "6"
+       ],
+       "expected": "Parkgebühr: 9.50 Euro"
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "Parkgebühr: 10.00 Euro"
+      },
+      {
+       "input": [
+        "24"
+       ],
+       "expected": "Parkgebühr: 10.00 Euro"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [
+      "h = int(input())\nprint(f\"Parkgebühr: {min(10, 2 + 1.5 * (h - 1)):.2f} Euro\")\n"
+     ],
+     "wrong": []
+    },
+    {
+     "id": "fl07",
+     "title": "Teilbar durch 3?",
+     "topic": "Entscheidungen",
+     "task": "Eine Zahl ist durch 3 teilbar, wenn beim Teilen kein Rest bleibt. Das Programm liest eine ganze Zahl ein und sagt, ob sie durch 3 teilbar ist.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n9  →  9 ist durch 3 teilbar.\n10  →  10 ist nicht durch 3 teilbar.\n0  →  0 ist durch 3 teilbar.\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "zahl = int(input(\"Zahl: \"))\nif zahl % 3 == 0:\n    print(f\"{zahl} ist durch 3 teilbar.\")\nelse:\n    print(f\"{zahl} ist nicht durch 3 teilbar.\")\n",
+     "hint": "Achte auf den Rest der Division.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "9"
+       ],
+       "expected": "9 ist durch 3 teilbar."
+      },
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "10 ist nicht durch 3 teilbar."
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "0 ist durch 3 teilbar."
+      },
+      {
+       "input": [
+        "-6"
+       ],
+       "expected": "-6 ist durch 3 teilbar."
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl08",
+     "title": "Einmaleins-Reihe",
+     "topic": "Schleifen",
+     "task": "Das Programm liest eine Zahl ein und gibt ihre Einmaleins-Reihe von 1 bis 10 aus.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nEingabe: 3\n1 x 3 = 3\n2 x 3 = 6\n3 x 3 = 9\n4 x 3 = 12\n5 x 3 = 15\n6 x 3 = 18\n7 x 3 = 21\n8 x 3 = 24\n9 x 3 = 27\n10 x 3 = 30\n\nEingabe: 12\n1 x 12 = 12\n2 x 12 = 24\n3 x 12 = 36\n4 x 12 = 48\n5 x 12 = 60\n6 x 12 = 72\n7 x 12 = 84\n8 x 12 = 96\n9 x 12 = 108\n10 x 12 = 120\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"Zahl: \"))\nfor i in range(1, 11):\n    print(f\"{i} x {n} = {i * n}\")\n",
+     "hint": "Ein Zähler von 1 bis 10, das Ergebnis jeweils neu berechnet.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "1 x 3 = 3\n2 x 3 = 6\n3 x 3 = 9\n4 x 3 = 12\n5 x 3 = 15\n6 x 3 = 18\n7 x 3 = 21\n8 x 3 = 24\n9 x 3 = 27\n10 x 3 = 30"
+      },
+      {
+       "input": [
+        "12"
+       ],
+       "expected": "1 x 12 = 12\n2 x 12 = 24\n3 x 12 = 36\n4 x 12 = 48\n5 x 12 = 60\n6 x 12 = 72\n7 x 12 = 84\n8 x 12 = 96\n9 x 12 = 108\n10 x 12 = 120"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl09",
+     "title": "Wortlänge",
+     "topic": "Texte",
+     "task": "Das Programm liest ein Wort ein. Bis 4 Zeichen ist es „kurz“, bis 8 Zeichen „mittel“, ab 9 Zeichen „lang“. Ausgegeben wird zum Beispiel „Haus ist kurz (4 Zeichen).“\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nHaus  →  Haus ist kurz (4 Zeichen).\nGarten  →  Garten ist mittel (6 Zeichen).\nFahrradschloss  →  Fahrradschloss ist lang (14 Zeichen).\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "wort = input(\"Wort: \")\nn = len(wort)\nif n <= 4:\n    art = \"kurz\"\nelif n <= 8:\n    art = \"mittel\"\nelse:\n    art = \"lang\"\nprint(f\"{wort} ist {art} ({n} Zeichen).\")\n",
+     "hint": "Erst die Länge bestimmen, dann die Grenzen prüfen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Haus"
+       ],
+       "expected": "Haus ist kurz (4 Zeichen)."
+      },
+      {
+       "input": [
+        "Garten"
+       ],
+       "expected": "Garten ist mittel (6 Zeichen)."
+      },
+      {
+       "input": [
+        "Fahrradschloss"
+       ],
+       "expected": "Fahrradschloss ist lang (14 Zeichen)."
+      },
+      {
+       "input": [
+        "Ei"
+       ],
+       "expected": "Ei ist kurz (2 Zeichen)."
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl10",
+     "title": "Passwort-Stärke",
+     "topic": "Texte",
+     "task": "Das Programm liest ein Passwort ein und bewertet es: unter 8 Zeichen „schwach“, ab 8 Zeichen ohne Ziffer „mittel“, ab 8 Zeichen mit mindestens einer Ziffer „stark“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nabc1  →  Stärke: schwach\nsonnenschein  →  Stärke: mittel\nsonne2026  →  Stärke: stark\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "pw = input(\"Passwort: \")\nhat_ziffer = False\nfor z in pw:\n    if z.isdigit():\n        hat_ziffer = True\nif len(pw) < 8:\n    print(\"Stärke: schwach\")\nelif not hat_ziffer:\n    print(\"Stärke: mittel\")\nelse:\n    print(\"Stärke: stark\")\n",
+     "hint": "Für die Ziffer musst du jedes Zeichen anschauen. Texte können dir sagen, ob ein Zeichen eine Ziffer ist.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "abc1"
+       ],
+       "expected": "Stärke: schwach"
+      },
+      {
+       "input": [
+        "sonnenschein"
+       ],
+       "expected": "Stärke: mittel"
+      },
+      {
+       "input": [
+        "sonne2026"
+       ],
+       "expected": "Stärke: stark"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [
+      "p = input()\nif len(p) < 8:\n    print(\"Stärke: schwach\")\nelif any(c.isdigit() for c in p):\n    print(\"Stärke: stark\")\nelse:\n    print(\"Stärke: mittel\")\n"
+     ],
+     "wrong": []
+    },
+    {
+     "id": "fl11",
+     "title": "Tagesgruß",
+     "topic": "Entscheidungen",
+     "task": "Das Programm liest die volle Stunde (0 bis 23) ein und grüßt passend: von 5 bis 10 Uhr „Guten Morgen!“, von 11 bis 17 Uhr „Guten Tag!“, von 18 bis 22 Uhr „Guten Abend!“, sonst „Gute Nacht!“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n7  →  Guten Morgen!\n11  →  Guten Tag!\n22  →  Guten Abend!\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "h = int(input(\"Stunde: \"))\nif 5 <= h <= 10:\n    print(\"Guten Morgen!\")\nelif 11 <= h <= 17:\n    print(\"Guten Tag!\")\nelif 18 <= h <= 22:\n    print(\"Guten Abend!\")\nelse:\n    print(\"Gute Nacht!\")\n",
+     "hint": "Vier Zeitbereiche – der letzte umfasst alles, was übrig bleibt.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "Guten Morgen!"
+      },
+      {
+       "input": [
+        "11"
+       ],
+       "expected": "Guten Tag!"
+      },
+      {
+       "input": [
+        "22"
+       ],
+       "expected": "Guten Abend!"
+      },
+      {
+       "input": [
+        "23"
+       ],
+       "expected": "Gute Nacht!"
+      },
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "Gute Nacht!"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl12",
+     "title": "Gerade Zahlen",
+     "topic": "Schleifen",
+     "task": "Das Programm liest eine Zahl n ein und gibt alle geraden Zahlen von 2 bis n in einer Zeile aus, getrennt durch Leerzeichen.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n10  →  2 4 6 8 10\n7  →  2 4 6\n2  →  2\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"n: \"))\nprint(*range(2, n + 1, 2))\n",
+     "hint": "Zähl in Zweierschritten. Das Ende muss mit dazugehören, wenn es gerade ist.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "2 4 6 8 10"
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "2 4 6"
+      },
+      {
+       "input": [
+        "2"
+       ],
+       "expected": "2"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [
+      "n = int(input())\nz = []\nfor i in range(1, n + 1):\n    if i % 2 == 0:\n        z.append(str(i))\nprint(\" \".join(z))\n"
+     ],
+     "wrong": []
+    },
+    {
+     "id": "fl13",
+     "title": "Zahlen-Palindrom",
+     "topic": "Texte",
+     "task": "Eine Zahl ist ein Palindrom, wenn sie vorwärts und rückwärts gleich gelesen wird, wie 12321. Das Programm liest eine Zahl ein und sagt, ob sie ein Palindrom ist.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n12321  →  12321 ist ein Palindrom.\n1234  →  1234 ist kein Palindrom.\n7  →  7 ist ein Palindrom.\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "z = input(\"Zahl: \")\nif z == z[::-1]:\n    print(f\"{z} ist ein Palindrom.\")\nelse:\n    print(f\"{z} ist kein Palindrom.\")\n",
+     "hint": "Vergleiche die Zahl mit ihrer Umkehrung.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "12321"
+       ],
+       "expected": "12321 ist ein Palindrom."
+      },
+      {
+       "input": [
+        "1234"
+       ],
+       "expected": "1234 ist kein Palindrom."
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "7 ist ein Palindrom."
+      },
+      {
+       "input": [
+        "1001"
+       ],
+       "expected": "1001 ist ein Palindrom."
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl14",
+     "title": "Body-Mass-Index",
+     "topic": "Rechnen",
+     "task": "Der BMI ist das Gewicht in kg geteilt durch die Größe in Metern zum Quadrat. Das Programm liest Gewicht und Größe (z. B. 1.75) ein, gibt den BMI mit einer Nachkommastelle aus und ordnet ihn ein: unter 18.5 Untergewicht, unter 25 Normalgewicht, sonst Übergewicht.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n70, 1.75  →  BMI: 22.9 / Normalgewicht\n50, 1.80  →  BMI: 15.4 / Untergewicht\n95, 1.70  →  BMI: 32.9 / Übergewicht\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "gewicht = float(input(\"Gewicht in kg: \"))\ngroesse = float(input(\"Größe in m: \"))\nbmi = gewicht / groesse ** 2\nprint(f\"BMI: {bmi:.1f}\")\nif bmi < 18.5:\n    print(\"Untergewicht\")\nelif bmi < 25:\n    print(\"Normalgewicht\")\nelse:\n    print(\"Übergewicht\")\n",
+     "hint": "Erst rechnen, dann die Grenzen prüfen. Rundung nur bei der Ausgabe.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "70",
+        "1.75"
+       ],
+       "expected": "BMI: 22.9\nNormalgewicht"
+      },
+      {
+       "input": [
+        "50",
+        "1.80"
+       ],
+       "expected": "BMI: 15.4\nUntergewicht"
+      },
+      {
+       "input": [
+        "95",
+        "1.70"
+       ],
+       "expected": "BMI: 32.9\nÜbergewicht"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl15",
+     "title": "Tankrechner",
+     "topic": "Rechnen",
+     "task": "Das Programm liest die Strecke in km, den Verbrauch in Litern pro 100 km und den Literpreis ein. Es gibt den Spritbedarf mit einer und die Kosten mit zwei Nachkommastellen aus.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n450, 6.5, 1.79  →  Benötigt: 29.2 Liter / Kosten: 52.36 Euro\n100, 5, 2  →  Benötigt: 5.0 Liter / Kosten: 10.00 Euro\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "km = float(input(\"Strecke: \"))\nverbrauch = float(input(\"Verbrauch: \"))\npreis = float(input(\"Literpreis: \"))\nliter = km / 100 * verbrauch\nprint(f\"Benötigt: {liter:.1f} Liter\")\nprint(f\"Kosten: {liter * preis:.2f} Euro\")\n",
+     "hint": "Wie viele Hunderter-Kilometer sind es? Daraus ergibt sich der Verbrauch.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "450",
+        "6.5",
+        "1.79"
+       ],
+       "expected": "Benötigt: 29.2 Liter\nKosten: 52.36 Euro"
+      },
+      {
+       "input": [
+        "100",
+        "5",
+        "2"
+       ],
+       "expected": "Benötigt: 5.0 Liter\nKosten: 10.00 Euro"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl16",
+     "title": "Wechselgeld",
+     "topic": "Rechnen",
+     "task": "Das Programm liest einen Betrag in Cent ein und zerlegt ihn in möglichst wenige Münzen (200, 100, 50, 20, 10, 5, 2 und 1 Cent). Ausgegeben werden nur die Münzen, die vorkommen, die größte zuerst, zum Beispiel „2 x 50 Cent“. Zum Schluss steht da, wie viele Münzen es insgesamt sind.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nEingabe: 388\n1 x 200 Cent\n1 x 100 Cent\n1 x 50 Cent\n1 x 20 Cent\n1 x 10 Cent\n1 x 5 Cent\n1 x 2 Cent\n1 x 1 Cent\nMünzen insgesamt: 8\n\n5  →  1 x 5 Cent / Münzen insgesamt: 1\n\n200  →  1 x 200 Cent / Münzen insgesamt: 1\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "betrag = int(input(\"Cent: \"))\ngesamt = 0\nfor muenze in [200, 100, 50, 20, 10, 5, 2, 1]:\n    anzahl = betrag // muenze\n    if anzahl > 0:\n        print(f\"{anzahl} x {muenze} Cent\")\n    gesamt = gesamt + anzahl\n    betrag = betrag % muenze\nprint(f\"Münzen insgesamt: {gesamt}\")\n",
+     "hint": "Fang mit der größten Münze an. Wie oft passt sie? Mit dem Rest geht es zur nächsten.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "388"
+       ],
+       "expected": "1 x 200 Cent\n1 x 100 Cent\n1 x 50 Cent\n1 x 20 Cent\n1 x 10 Cent\n1 x 5 Cent\n1 x 2 Cent\n1 x 1 Cent\nMünzen insgesamt: 8"
+      },
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "1 x 5 Cent\nMünzen insgesamt: 1"
+      },
+      {
+       "input": [
+        "200"
+       ],
+       "expected": "1 x 200 Cent\nMünzen insgesamt: 1"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl17",
+     "title": "Temperatur-Tabelle",
+     "topic": "Schleifen",
+     "task": "Gib eine Tabelle aus, die 0, 20, 40, 60, 80 und 100 Grad Celsius in Fahrenheit umrechnet (mal 1.8 plus 32):\n\n```\n0 °C = 32.0 °F\n20 °C = 68.0 °F\n…\n100 °C = 212.0 °F\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "for c in range(0, 101, 20):\n    print(f\"{c} °C = {c * 1.8 + 32} °F\")\n",
+     "hint": "Die Celsius-Werte steigen immer um denselben Schritt.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "0 °C = 32.0 °F\n20 °C = 68.0 °F\n40 °C = 104.0 °F\n60 °C = 140.0 °F\n80 °C = 176.0 °F\n100 °C = 212.0 °F"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bfor\\b",
+       "message": "Lass eine Schleife die Wiederholung übernehmen, statt jede Zeile einzeln zu schreiben."
+      },
+      {
+       "pattern": "(?s)\\A(?!.*(?<![\\w.])(?:212\\.0)(?!\\w|\\.\\d))",
+       "message": "Lass das Programm diese Werte selbst ausrechnen, statt sie einzutippen."
+      }
+     ],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl18",
+     "title": "Initialen",
+     "topic": "Texte",
+     "task": "Das Programm liest einen vollständigen Namen ein (beliebig viele Wörter) und gibt die Initialen mit Punkt aus, getrennt durch Leerzeichen.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nMax Moritz Mustermann  →  M. M. M.\nAnna Lena  →  A. L.\ncher  →  C.\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "teile = input(\"Name: \").split()\nprint(\" \".join(t[0].upper() + \".\" for t in teile))\n",
+     "hint": "Zerleg den Namen in Wörter und nimm von jedem das erste Zeichen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Max Moritz Mustermann"
+       ],
+       "expected": "M. M. M."
+      },
+      {
+       "input": [
+        "Anna Lena"
+       ],
+       "expected": "A. L."
+      },
+      {
+       "input": [
+        "cher"
+       ],
+       "expected": "C."
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl19",
+     "title": "Notenschnitt einer Zeile",
+     "topic": "Listen",
+     "task": "Das Programm liest eine Zeile mit Noten ein (ganze Zahlen von 1 bis 6, durch Leerzeichen getrennt). Es gibt den Durchschnitt mit zwei Nachkommastellen aus und danach „bestanden“, wenn er höchstens 4.0 ist, sonst „nicht bestanden“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n2 3 1 4  →  Durchschnitt: 2.50 / bestanden\n5 5 4  →  Durchschnitt: 4.67 / nicht bestanden\n4 4 4  →  Durchschnitt: 4.00 / bestanden\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "noten = [int(t) for t in input(\"Noten: \").split()]\nschnitt = sum(noten) / len(noten)\nprint(f\"Durchschnitt: {schnitt:.2f}\")\nprint(\"bestanden\" if schnitt <= 4 else \"nicht bestanden\")\n",
+     "hint": "Erst in Zahlen umwandeln, dann Summe durch Anzahl.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "2 3 1 4"
+       ],
+       "expected": "Durchschnitt: 2.50\nbestanden"
+      },
+      {
+       "input": [
+        "5 5 4"
+       ],
+       "expected": "Durchschnitt: 4.67\nnicht bestanden"
+      },
+      {
+       "input": [
+        "4 4 4"
+       ],
+       "expected": "Durchschnitt: 4.00\nbestanden"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl20",
+     "title": "Rabattaktion",
+     "topic": "Entscheidungen",
+     "task": "Ab 50 Euro Einkaufswert gibt es 5 Prozent Rabatt, ab 100 Euro 10 Prozent. Das Programm liest den Einkaufswert ein und gibt den Rabatt und den zu zahlenden Betrag mit zwei Nachkommastellen aus.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n105  →  Rabatt: 10.50 Euro / Zu zahlen: 94.50 Euro\n50  →  Rabatt: 2.50 Euro / Zu zahlen: 47.50 Euro\n49.99  →  Rabatt: 0.00 Euro / Zu zahlen: 49.99 Euro\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "wert = float(input(\"Einkaufswert: \"))\nif wert >= 100:\n    prozent = 10\nelif wert >= 50:\n    prozent = 5\nelse:\n    prozent = 0\nrabatt = wert * prozent / 100\nprint(f\"Rabatt: {rabatt:.2f} Euro\")\nprint(f\"Zu zahlen: {wert - rabatt:.2f} Euro\")\n",
+     "hint": "Erst den passenden Prozentsatz finden, dann rechnen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "105"
+       ],
+       "expected": "Rabatt: 10.50 Euro\nZu zahlen: 94.50 Euro"
+      },
+      {
+       "input": [
+        "50"
+       ],
+       "expected": "Rabatt: 2.50 Euro\nZu zahlen: 47.50 Euro"
+      },
+      {
+       "input": [
+        "49.99"
+       ],
+       "expected": "Rabatt: 0.00 Euro\nZu zahlen: 49.99 Euro"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl21",
+     "title": "Quersumme",
+     "topic": "Rechnen",
+     "task": "Die Quersumme ist die Summe aller Ziffern einer Zahl, bei 4711 also 13. Das Programm liest eine positive ganze Zahl ein und gibt ihre Quersumme aus.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n4711  →  Quersumme von 4711: 13\n9  →  Quersumme von 9: 9\n99999  →  Quersumme von 99999: 45\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "zahl = input(\"Zahl: \")\nsumme = 0\nfor z in zahl:\n    summe = summe + int(z)\nprint(f\"Quersumme von {zahl}: {summe}\")\n",
+     "hint": "Geh die Ziffern einzeln durch – als Text ist das am einfachsten.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "4711"
+       ],
+       "expected": "Quersumme von 4711: 13"
+      },
+      {
+       "input": [
+        "9"
+       ],
+       "expected": "Quersumme von 9: 9"
+      },
+      {
+       "input": [
+        "99999"
+       ],
+       "expected": "Quersumme von 99999: 45"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [
+      "n = int(input())\nq = 0\nm = n\nwhile m > 0:\n    q += m % 10\n    m //= 10\nprint(f\"Quersumme von {n}: {q}\")\n"
+     ],
+     "wrong": []
+    },
+    {
+     "id": "fl22",
+     "title": "Countdown zum Start",
+     "topic": "Schleifen",
+     "task": "Das Programm liest eine Startzahl ein und gibt eine einzige Zeile aus: Sie beginnt mit „Countdown:“, zählt dann bis 1 herunter und endet mit „Start!“, alles durch Leerzeichen getrennt.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n5  →  Countdown: 5 4 3 2 1 Start!\n1  →  Countdown: 1 Start!\n10  →  Countdown: 10 9 8 7 6 5 4 3 2 1 Start!\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"Startzahl: \"))\nteile = [\"Countdown:\"]\nwhile n > 0:\n    teile.append(str(n))\n    n = n - 1\nteile.append(\"Start!\")\nprint(\" \".join(teile))\n",
+     "hint": "Sammle die Zahlen oder gib sie nacheinander ohne Zeilenumbruch aus.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "Countdown: 5 4 3 2 1 Start!"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "Countdown: 1 Start!"
+      },
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "Countdown: 10 9 8 7 6 5 4 3 2 1 Start!"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl23",
+     "title": "Schaltjahr?",
+     "topic": "Entscheidungen",
+     "task": "Ein Jahr ist ein Schaltjahr, wenn es durch 4 teilbar ist – außer es ist durch 100 teilbar, aber nicht durch 400. Das Programm liest ein Jahr ein und antwortet mit „Schaltjahr: ja“ oder „Schaltjahr: nein“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n2024  →  Schaltjahr: ja\n1900  →  Schaltjahr: nein\n2000  →  Schaltjahr: ja\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "jahr = int(input(\"Jahr: \"))\nif (jahr % 4 == 0 and jahr % 100 != 0) or jahr % 400 == 0:\n    print(\"Schaltjahr: ja\")\nelse:\n    print(\"Schaltjahr: nein\")\n",
+     "hint": "Die Regel hat eine Ausnahme von der Ausnahme. Teste besonders 1900 und 2000.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "2024"
+       ],
+       "expected": "Schaltjahr: ja"
+      },
+      {
+       "input": [
+        "1900"
+       ],
+       "expected": "Schaltjahr: nein"
+      },
+      {
+       "input": [
+        "2000"
+       ],
+       "expected": "Schaltjahr: ja"
+      },
+      {
+       "input": [
+        "2026"
+       ],
+       "expected": "Schaltjahr: nein"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": [
+      "j = int(input())\nprint(\"Schaltjahr: ja\" if j % 4 == 0 else \"Schaltjahr: nein\")\n"
+     ]
+    },
+    {
+     "id": "fl24",
+     "title": "Sekunden umrechnen",
+     "topic": "Rechnen",
+     "task": "Das Programm liest eine Anzahl Sekunden ein und gibt sie in Stunden, Minuten und Sekunden aus, zum Beispiel „1 h 2 min 5 s“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n3725  →  1 h 2 min 5 s\n59  →  0 h 0 min 59 s\n86400  →  24 h 0 min 0 s\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "s = int(input(\"Sekunden: \"))\nh = s // 3600\nm = s % 3600 // 60\nprint(f\"{h} h {m} min {s % 60} s\")\n",
+     "hint": "Erst die vollen Stunden, vom Rest die vollen Minuten, was übrig bleibt, sind Sekunden.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3725"
+       ],
+       "expected": "1 h 2 min 5 s"
+      },
+      {
+       "input": [
+        "59"
+       ],
+       "expected": "0 h 0 min 59 s"
+      },
+      {
+       "input": [
+        "86400"
+       ],
+       "expected": "24 h 0 min 0 s"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fl25",
+     "title": "Eintrittspreis",
+     "topic": "Entscheidungen",
+     "task": "Im Freizeitpark zahlen Kinder unter 6 Jahren nichts, bis einschließlich 17 Jahre kostet es 5 Euro, ab 65 Jahren 7 Euro, alle anderen zahlen 10 Euro. Das Programm liest das Alter ein und nennt den Preis.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n4  →  Eintritt: 0 Euro\n17  →  Eintritt: 5 Euro\n70  →  Eintritt: 7 Euro\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "alter = int(input(\"Alter: \"))\nif alter < 6:\n    preis = 0\nelif alter <= 17:\n    preis = 5\nelif alter >= 65:\n    preis = 7\nelse:\n    preis = 10\nprint(f\"Eintritt: {preis} Euro\")\n",
+     "hint": "Ordne die Altersgruppen so, dass jede Prüfung nur noch die übrigen Fälle sieht.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "4"
+       ],
+       "expected": "Eintritt: 0 Euro"
+      },
+      {
+       "input": [
+        "17"
+       ],
+       "expected": "Eintritt: 5 Euro"
+      },
+      {
+       "input": [
+        "70"
+       ],
+       "expected": "Eintritt: 7 Euro"
+      },
+      {
+       "input": [
+        "30"
+       ],
+       "expected": "Eintritt: 10 Euro"
+      },
+      {
+       "input": [
+        "6"
+       ],
+       "expected": "Eintritt: 5 Euro"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    }
+   ]
+  },
+  {
+   "id": "mittel",
+   "title": "Mittel",
+   "description": "Schleifen, Listen, Texte und Dictionaries – hier musst du schon etwas tüfteln.",
+   "exercises": [
+    {
+     "id": "fm01",
+     "title": "FizzBuzz",
+     "topic": "Schleifen",
+     "task": "Das Programm liest eine Zahl n ein und zählt von 1 bis n, alles in einer Zeile mit Leerzeichen dazwischen. Statt Vielfachen von 3 erscheint „Fizz“, statt Vielfachen von 5 „Buzz“, und statt Vielfachen von beiden „FizzBuzz“. Alle anderen Zahlen erscheinen ganz normal.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n15  →  1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz\n\n5  →  1 2 Fizz 4 Buzz\n\nEingabe: 20\n1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz 16 17 Fizz 19 Buzz\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"n: \"))\nteile = []\nfor i in range(1, n + 1):\n    if i % 15 == 0:\n        teile.append(\"FizzBuzz\")\n    elif i % 3 == 0:\n        teile.append(\"Fizz\")\n    elif i % 5 == 0:\n        teile.append(\"Buzz\")\n    else:\n        teile.append(str(i))\nprint(\" \".join(teile))\n",
+     "hint": "Die Reihenfolge der Prüfungen ist entscheidend: Welcher Fall muss zuerst drankommen?",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "15"
+       ],
+       "expected": "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz"
+      },
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "1 2 Fizz 4 Buzz"
+      },
+      {
+       "input": [
+        "20"
+       ],
+       "expected": "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz 16 17 Fizz 19 Buzz"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [
+      "for i in range(1, int(input()) + 1):\n    t = (\"Fizz\" if i % 3 == 0 else \"\") + (\"Buzz\" if i % 5 == 0 else \"\")\n    print(t or i, end=\" \")\nprint()\n"
+     ],
+     "wrong": [
+      "n = int(input())\nfor i in range(1, n + 1):\n    if i % 3 == 0:\n        print(\"Fizz\", end=\" \")\n    elif i % 5 == 0:\n        print(\"Buzz\", end=\" \")\n    elif i % 15 == 0:\n        print(\"FizzBuzz\", end=\" \")\n    else:\n        print(i, end=\" \")\nprint()\n"
+     ]
+    },
+    {
+     "id": "fm02",
+     "title": "Collatz-Folge",
+     "topic": "Schleifen",
+     "task": "Starte mit einer positiven Zahl. Ist sie gerade, halbiere sie, sonst nimm sie mal 3 und addiere 1. Das wiederholt sich, bis 1 erreicht ist. Das Programm liest die Startzahl ein, gibt die ganze Folge in einer Zeile aus (Leerzeichen dazwischen) und danach die Anzahl der Schritte.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n6  →  6 3 10 5 16 8 4 2 1 / Schritte: 8\n1  →  1 / Schritte: 0\n7  →  7 22 11 34 17 52 26 13 40 20 10 5 16 8 4 2 1 / Schritte: 16\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"Startzahl: \"))\nfolge = [n]\nwhile n != 1:\n    if n % 2 == 0:\n        n = n // 2\n    else:\n        n = 3 * n + 1\n    folge.append(n)\nprint(*folge)\nprint(f\"Schritte: {len(folge) - 1}\")\n",
+     "hint": "Du weißt vorher nicht, wie oft es weitergeht – nur, wann Schluss ist.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "6"
+       ],
+       "expected": "6 3 10 5 16 8 4 2 1\nSchritte: 8"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "1\nSchritte: 0"
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "7 22 11 34 17 52 26 13 40 20 10 5 16 8 4 2 1\nSchritte: 16"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm03",
+     "title": "Wetterstation",
+     "topic": "Listen",
+     "task": "Das Programm liest fünf Temperaturen ein, jede in einer eigenen Zeile (Kommazahlen erlaubt). Es gibt die höchste, die niedrigste und den Durchschnitt aus, jeweils mit einer Nachkommastelle.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n12.5, 14, 9.5, 11, 13  →  Höchstwert: 14.0 / Tiefstwert: 9.5 / Durchschnitt: 12.0\n-2, 0, -5.5, 1, -1  →  Höchstwert: 1.0 / Tiefstwert: -5.5 / Durchschnitt: -1.5\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "werte = []\nfor i in range(5):\n    werte.append(float(input(f\"Temperatur {i + 1}: \")))\nprint(f\"Höchstwert: {max(werte):.1f}\")\nprint(f\"Tiefstwert: {min(werte):.1f}\")\nprint(f\"Durchschnitt: {sum(werte) / len(werte):.1f}\")\n",
+     "hint": "Sammle die Werte zuerst, dann werte sie aus.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "12.5",
+        "14",
+        "9.5",
+        "11",
+        "13"
+       ],
+       "expected": "Höchstwert: 14.0\nTiefstwert: 9.5\nDurchschnitt: 12.0"
+      },
+      {
+       "input": [
+        "-2",
+        "0",
+        "-5.5",
+        "1",
+        "-1"
+       ],
+       "expected": "Höchstwert: 1.0\nTiefstwert: -5.5\nDurchschnitt: -1.5"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm04",
+     "title": "Palindrom-Satz",
+     "topic": "Texte",
+     "task": "Ein Satz ist ein Palindrom, wenn er rückwärts gelesen gleich bleibt – Groß-/Kleinschreibung, Leerzeichen und Satzzeichen zählen dabei nicht. Das Programm liest einen Satz ein und antwortet mit „Palindrom: ja“ oder „Palindrom: nein“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nEin Esel lese nie.  →  Palindrom: ja\nHallo Welt  →  Palindrom: nein\nRentner  →  Palindrom: ja\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "satz = input(\"Satz: \")\nnur = \"\"\nfor z in satz.lower():\n    if z.isalnum():\n        nur = nur + z\nif nur == nur[::-1]:\n    print(\"Palindrom: ja\")\nelse:\n    print(\"Palindrom: nein\")\n",
+     "hint": "Bereinige den Satz zuerst, sodass nur noch Buchstaben und Ziffern in einer Schreibweise übrig sind.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Ein Esel lese nie."
+       ],
+       "expected": "Palindrom: ja"
+      },
+      {
+       "input": [
+        "Hallo Welt"
+       ],
+       "expected": "Palindrom: nein"
+      },
+      {
+       "input": [
+        "Rentner"
+       ],
+       "expected": "Palindrom: ja"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm05",
+     "title": "Vielfache von 3 und 5",
+     "topic": "Schleifen",
+     "task": "Unter 10 sind 3, 5, 6 und 9 Vielfache von 3 oder 5; ihre Summe ist 23. Das Programm liest eine Grenze ein und gibt die Summe aller Zahlen unterhalb dieser Grenze aus, die durch 3 oder durch 5 teilbar sind.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n10  →  Summe: 23\n1000  →  Summe: 233168\n16  →  Summe: 60\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "grenze = int(input(\"Grenze: \"))\nsumme = 0\nfor i in range(1, grenze):\n    if i % 3 == 0 or i % 5 == 0:\n        summe = summe + i\nprint(f\"Summe: {summe}\")\n",
+     "hint": "Zahlen wie 15 sind durch beide teilbar – sie dürfen nur einmal zählen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "Summe: 23"
+      },
+      {
+       "input": [
+        "1000"
+       ],
+       "expected": "Summe: 233168"
+      },
+      {
+       "input": [
+        "16"
+       ],
+       "expected": "Summe: 60"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": [
+      "g = int(input())\nprint(f\"Summe: {sum(range(3, g, 3)) + sum(range(5, g, 5))}\")\n"
+     ]
+    },
+    {
+     "id": "fm06",
+     "title": "Wörter umdrehen",
+     "topic": "Texte",
+     "task": "Das Programm liest einen Satz ein und gibt seine Wörter in umgekehrter Reihenfolge aus, jeweils mit einem Leerzeichen dazwischen.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nPython macht richtig Spaß  →  Spaß richtig macht Python\nHallo  →  Hallo\neins zwei drei  →  drei zwei eins\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "woerter = input(\"Satz: \").split()\nwoerter.reverse()\nprint(\" \".join(woerter))\n",
+     "hint": "Zerlege den Satz in Wörter, dreh die Reihenfolge um und setz alles wieder zusammen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Python macht richtig Spaß"
+       ],
+       "expected": "Spaß richtig macht Python"
+      },
+      {
+       "input": [
+        "Hallo"
+       ],
+       "expected": "Hallo"
+      },
+      {
+       "input": [
+        "eins zwei drei"
+       ],
+       "expected": "drei zwei eins"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm07",
+     "title": "Kassenzettel",
+     "topic": "Listen",
+     "task": "Das Programm liest Artikel ein, jeweils Name und Preis in einer Zeile, z. B. „Brot 2.49“. Mit „fertig“ ist Schluss. Danach gibt es die Anzahl der Artikel, die Summe und den teuersten Artikel aus.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nBrot 2.49 | Milch 1.19 | Käse 4.99 | fertig  →  Artikel: 3 / Summe: 8.67 Euro / Am teuersten: Käse (4.99 Euro)\nApfel 0.5 | fertig  →  Artikel: 1 / Summe: 0.50 Euro / Am teuersten: Apfel (0.50 Euro)\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "anzahl = 0\nsumme = 0\nteuerster = \"\"\nhoechster = -1\nwhile True:\n    zeile = input(\"Artikel: \")\n    if zeile == \"fertig\":\n        break\n    name, preis = zeile.rsplit(\" \", 1)\n    preis = float(preis)\n    anzahl = anzahl + 1\n    summe = summe + preis\n    if preis > hoechster:\n        hoechster = preis\n        teuerster = name\nprint(f\"Artikel: {anzahl}\")\nprint(f\"Summe: {summe:.2f} Euro\")\nprint(f\"Am teuersten: {teuerster} ({hoechster:.2f} Euro)\")\n",
+     "hint": "Zerleg jede Zeile in Name und Preis. Merk dir unterwegs Summe und Höchstwert.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Brot 2.49",
+        "Milch 1.19",
+        "Käse 4.99",
+        "fertig"
+       ],
+       "expected": "Artikel: 3\nSumme: 8.67 Euro\nAm teuersten: Käse (4.99 Euro)"
+      },
+      {
+       "input": [
+        "Apfel 0.5",
+        "fertig"
+       ],
+       "expected": "Artikel: 1\nSumme: 0.50 Euro\nAm teuersten: Apfel (0.50 Euro)"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm08",
+     "title": "Teiler und vollkommene Zahlen",
+     "topic": "Schleifen",
+     "task": "Das Programm liest eine Zahl ein und gibt alle ihre Teiler in einer Zeile aus, getrennt durch Komma und Leerzeichen. Ist die Summe aller Teiler außer der Zahl selbst genau die Zahl, folgt „vollkommene Zahl“, sonst „keine vollkommene Zahl“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n6  →  1, 2, 3, 6 / vollkommene Zahl\n12  →  1, 2, 3, 4, 6, 12 / keine vollkommene Zahl\n28  →  1, 2, 4, 7, 14, 28 / vollkommene Zahl\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"Zahl: \"))\nteiler = [t for t in range(1, n + 1) if n % t == 0]\nprint(\", \".join(str(t) for t in teiler))\nif sum(teiler) - n == n:\n    print(\"vollkommene Zahl\")\nelse:\n    print(\"keine vollkommene Zahl\")\n",
+     "hint": "Ein Teiler lässt keinen Rest. Für die zweite Frage zählt die Zahl selbst nicht mit.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "6"
+       ],
+       "expected": "1, 2, 3, 6\nvollkommene Zahl"
+      },
+      {
+       "input": [
+        "12"
+       ],
+       "expected": "1, 2, 3, 4, 6, 12\nkeine vollkommene Zahl"
+      },
+      {
+       "input": [
+        "28"
+       ],
+       "expected": "1, 2, 4, 7, 14, 28\nvollkommene Zahl"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm09",
+     "title": "Würfelstatistik",
+     "topic": "Zufall",
+     "task": "Zwei Würfel werden 1000-mal geworfen, die Augen jedes Wurfs addiert. Das Programm liest einen Startwert für den Zufallsgenerator ein und gibt aus, welche Augensumme am häufigsten vorkam und wie oft.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n2026  →  Am häufigsten: 7 (170-mal)\n7  →  Am häufigsten: 7 (179-mal)\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "import random\nrandom.seed(int(input(\"Startwert: \")))\nzaehler = {}\nfor i in range(1000):\n    s = random.randint(1, 6) + random.randint(1, 6)\n    zaehler[s] = zaehler.get(s, 0) + 1\nbeste = max(zaehler, key=zaehler.get)\nprint(f\"Am häufigsten: {beste} ({zaehler[beste]}-mal)\")\n",
+     "hint": "Zähl für jede mögliche Summe mit, wie oft sie auftaucht. Würfle beide Würfel nacheinander.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "2026"
+       ],
+       "expected": "Am häufigsten: 7 (170-mal)"
+      },
+      {
+       "input": [
+        "7"
+       ],
+       "expected": "Am häufigsten: 7 (179-mal)"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm10",
+     "title": "Sichere Bestellmenge",
+     "topic": "Fehler",
+     "task": "Das Programm fragt so lange nach einer Bestellmenge, bis eine ganze Zahl von 1 bis 99 eingegeben wird. Bei Text kommt „Bitte eine Zahl eingeben.“, bei Zahlen außerhalb „Nur 1 bis 99 möglich.“ Am Ende: „Bestellt: … Stück“.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nzehn, 0, 12  →  Bitte eine Zahl eingeben. / Nur 1 bis 99 möglich. / Bestellt: 12 Stück\n5  →  Bestellt: 5 Stück\n100, abc, 99  →  Nur 1 bis 99 möglich. / Bitte eine Zahl eingeben. / Bestellt: 99 Stück\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "while True:\n    try:\n        menge = int(input(\"Menge: \"))\n    except ValueError:\n        print(\"Bitte eine Zahl eingeben.\")\n        continue\n    if 1 <= menge <= 99:\n        break\n    print(\"Nur 1 bis 99 möglich.\")\nprint(f\"Bestellt: {menge} Stück\")\n",
+     "hint": "Ein Fehler beim Umwandeln darf das Programm nicht beenden.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "zehn",
+        "0",
+        "12"
+       ],
+       "expected": "Bitte eine Zahl eingeben.\nNur 1 bis 99 möglich.\nBestellt: 12 Stück"
+      },
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "Bestellt: 5 Stück"
+      },
+      {
+       "input": [
+        "100",
+        "abc",
+        "99"
+       ],
+       "expected": "Nur 1 bis 99 möglich.\nBitte eine Zahl eingeben.\nBestellt: 99 Stück"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\btry\\s*:",
+       "message": "Fang den Fehler ab, statt das Programm abstürzen zu lassen."
+      }
+     ],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm11",
+     "title": "Spielfigur",
+     "topic": "Klassen",
+     "task": "Eine Spielfigur hat einen Namen, Erfahrungspunkte und eine Stufe (Start: Stufe 1). Je volle 100 Punkte steigt sie eine Stufe auf. Das Programm liest den Namen und dann eine Zeile mit gesammelten Punkten ein (Leerzeichen dazwischen). Bei jedem Aufstieg erscheint „Name erreicht Stufe X!“, am Ende der Endstand.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nEingabe: Lina | 40 70 250\nLina erreicht Stufe 2!\nLina erreicht Stufe 3!\nLina erreicht Stufe 4!\nLina: Stufe 4, 360 Punkte\n\nTom, 99  →  Tom: Stufe 1, 99 Punkte\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "class Figur:\n    def __init__(self, name):\n        self.name = name\n        self.punkte = 0\n        self.stufe = 1\n\n    def sammeln(self, p):\n        self.punkte = self.punkte + p\n        while self.punkte >= self.stufe * 100:\n            self.stufe = self.stufe + 1\n            print(f\"{self.name} erreicht Stufe {self.stufe}!\")\n\n\nheld = Figur(input(\"Name: \"))\nfor t in input(\"Punkte: \").split():\n    held.sammeln(int(t))\nprint(f\"{held.name}: Stufe {held.stufe}, {held.punkte} Punkte\")\n",
+     "hint": "Ein großer Punktegewinn kann mehrere Stufen auf einmal bringen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Lina",
+        "40 70 250"
+       ],
+       "expected": "Lina erreicht Stufe 2!\nLina erreicht Stufe 3!\nLina erreicht Stufe 4!\nLina: Stufe 4, 360 Punkte"
+      },
+      {
+       "input": [
+        "Tom",
+        "99"
+       ],
+       "expected": "Tom: Stufe 1, 99 Punkte"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bclass\\s+\\w+",
+       "message": "Bau dir für die Dinge in der Aufgabe eine eigene Klasse."
+      }
+     ],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm12",
+     "title": "Längstes Wort",
+     "topic": "Texte",
+     "task": "Das Programm liest einen Satz ein und gibt das längste Wort und seine Länge aus. Satzzeichen am Wortende zählen nicht mit. Gibt es mehrere gleich lange, gewinnt das erste.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nHeute scheint die Sonne wunderbar.  →  Längstes Wort: wunderbar (9 Zeichen)\nIch mag Tee, du Kaffee!  →  Längstes Wort: Kaffee (6 Zeichen)\nRot Gelb Blau  →  Längstes Wort: Gelb (4 Zeichen)\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "satz = input(\"Satz: \")\nbestes = \"\"\nfor w in satz.split():\n    w = w.strip(\".,!?;:\")\n    if len(w) > len(bestes):\n        bestes = w\nprint(f\"Längstes Wort: {bestes} ({len(bestes)} Zeichen)\")\n",
+     "hint": "Geh die Wörter durch und merk dir das bisher längste. Bei Gleichstand bleibt das alte.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Heute scheint die Sonne wunderbar."
+       ],
+       "expected": "Längstes Wort: wunderbar (9 Zeichen)"
+      },
+      {
+       "input": [
+        "Ich mag Tee, du Kaffee!"
+       ],
+       "expected": "Längstes Wort: Kaffee (6 Zeichen)"
+      },
+      {
+       "input": [
+        "Rot Gelb Blau"
+       ],
+       "expected": "Längstes Wort: Gelb (4 Zeichen)"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm13",
+     "title": "Römische Zahlen",
+     "topic": "Algorithmen",
+     "task": "Das Programm liest eine Zahl von 1 bis 3999 ein und gibt sie als römische Zahl aus, also zum Beispiel 1994 als MCMXCIV.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n1994  →  MCMXCIV\n4  →  IV\n3888  →  MMMDCCCLXXXVIII\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"Zahl: \"))\nwerte = [(1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"), (100, \"C\"), (90, \"XC\"),\n         (50, \"L\"), (40, \"XL\"), (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\")]\nergebnis = \"\"\nfor wert, zeichen in werte:\n    while n >= wert:\n        ergebnis = ergebnis + zeichen\n        n = n - wert\nprint(ergebnis)\n",
+     "hint": "Denk an die Sonderfälle wie 4, 9, 40 oder 900. Fang immer mit dem größten Wert an, der noch passt.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1994"
+       ],
+       "expected": "MCMXCIV"
+      },
+      {
+       "input": [
+        "4"
+       ],
+       "expected": "IV"
+      },
+      {
+       "input": [
+        "3888"
+       ],
+       "expected": "MMMDCCCLXXXVIII"
+      },
+      {
+       "input": [
+        "2026"
+       ],
+       "expected": "MMXXVI"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm14",
+     "title": "Fibonacci-Zahlen",
+     "topic": "Schleifen",
+     "task": "Die Fibonacci-Folge beginnt mit 0 und 1, jede weitere Zahl ist die Summe der beiden davor. Das Programm liest n ein (mindestens 2) und gibt die ersten n Zahlen der Folge in einer Zeile aus.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n10  →  0 1 1 2 3 5 8 13 21 34\n2  →  0 1\n15  →  0 1 1 2 3 5 8 13 21 34 55 89 144 233 377\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"n: \"))\na, b = 0, 1\nzahlen = []\nfor i in range(n):\n    zahlen.append(a)\n    a, b = b, a + b\nprint(*zahlen)\n",
+     "hint": "Du brauchst immer nur die letzten beiden Zahlen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "0 1 1 2 3 5 8 13 21 34"
+      },
+      {
+       "input": [
+        "2"
+       ],
+       "expected": "0 1"
+      },
+      {
+       "input": [
+        "15"
+       ],
+       "expected": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm15",
+     "title": "Notenspiegel",
+     "topic": "Listen",
+     "task": "Das Programm liest eine Zeile mit Schulnoten (1 bis 6, Leerzeichen dazwischen) ein und gibt für jede Note von 1 bis 6 eine Zeile mit so vielen Sternen aus, wie die Note vorkommt.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nEingabe: 2 3 2 1 4 2 3 6\n1: *\n2: ***\n3: **\n4: *\n5:\n6: *\n\nEingabe: 1 1 1\n1: ***\n2:\n3:\n4:\n5:\n6:\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "noten = input(\"Noten: \").split()\nfor note in range(1, 7):\n    print(f\"{note}: \" + \"*\" * noten.count(str(note)))\n",
+     "hint": "Zähl für jede Note, wie oft sie vorkommt. Auch Noten ohne Treffer bekommen eine Zeile.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "2 3 2 1 4 2 3 6"
+       ],
+       "expected": "1: *\n2: ***\n3: **\n4: *\n5:\n6: *"
+      },
+      {
+       "input": [
+        "1 1 1"
+       ],
+       "expected": "1: ***\n2:\n3:\n4:\n5:\n6:"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm16",
+     "title": "Zeitspanne",
+     "topic": "Rechnen",
+     "task": "Das Programm liest zwei Uhrzeiten am selben Tag im Format HH:MM ein (die zweite liegt später) und gibt aus, wie viele Stunden und Minuten dazwischen liegen.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n08:15, 16:40  →  Dauer: 8 Std 25 Min\n09:50, 10:05  →  Dauer: 0 Std 15 Min\n00:00, 23:59  →  Dauer: 23 Std 59 Min\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "h1, m1 = input(\"Start: \").split(\":\")\nh2, m2 = input(\"Ende: \").split(\":\")\ndiff = (int(h2) * 60 + int(m2)) - (int(h1) * 60 + int(m1))\nprint(f\"Dauer: {diff // 60} Std {diff % 60} Min\")\n",
+     "hint": "Rechne beide Uhrzeiten in Minuten seit Mitternacht um.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "08:15",
+        "16:40"
+       ],
+       "expected": "Dauer: 8 Std 25 Min"
+      },
+      {
+       "input": [
+        "09:50",
+        "10:05"
+       ],
+       "expected": "Dauer: 0 Std 15 Min"
+      },
+      {
+       "input": [
+        "00:00",
+        "23:59"
+       ],
+       "expected": "Dauer: 23 Std 59 Min"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm17",
+     "title": "Schaltjahre zählen",
+     "topic": "Entscheidungen",
+     "task": "Ein Jahr ist ein Schaltjahr, wenn es durch 4 teilbar ist – außer es ist durch 100 teilbar, aber nicht durch 400. Das Programm liest ein Start- und ein Endjahr ein und gibt alle Schaltjahre dazwischen (beide eingeschlossen) in einer Zeile aus und dann ihre Anzahl.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n1896, 1912  →  1896 1904 1908 1912 / Anzahl: 4\n1999, 2001  →  2000 / Anzahl: 1\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "a = int(input(\"Von: \"))\nb = int(input(\"Bis: \"))\njahre = []\nfor j in range(a, b + 1):\n    if (j % 4 == 0 and j % 100 != 0) or j % 400 == 0:\n        jahre.append(j)\nprint(*jahre)\nprint(f\"Anzahl: {len(jahre)}\")\n",
+     "hint": "Die Regel hat zwei Ausnahmen. Teste besonders die Jahrhundertjahre.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1896",
+        "1912"
+       ],
+       "expected": "1896 1904 1908 1912\nAnzahl: 4"
+      },
+      {
+       "input": [
+        "1999",
+        "2001"
+       ],
+       "expected": "2000\nAnzahl: 1"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm18",
+     "title": "Sparziel",
+     "topic": "Schleifen",
+     "task": "Das Programm liest ein Startguthaben, einen Jahreszins in Prozent und ein Sparziel ein. Die Zinsen werden jedes Jahr dazugerechnet. Es gibt aus, nach wie vielen Jahren das Ziel erreicht ist und wie hoch das Guthaben dann ist (zwei Nachkommastellen).\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n1000, 5, 1500  →  Ziel erreicht nach 9 Jahren: 1551.33 Euro\n2000, 3, 2000  →  Ziel erreicht nach 0 Jahren: 2000.00 Euro\n500, 10, 1000  →  Ziel erreicht nach 8 Jahren: 1071.79 Euro\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "geld = float(input(\"Startguthaben: \"))\nzins = float(input(\"Zins in %: \"))\nziel = float(input(\"Ziel: \"))\njahre = 0\nwhile geld < ziel:\n    geld = geld * (1 + zins / 100)\n    jahre = jahre + 1\nprint(f\"Ziel erreicht nach {jahre} Jahren: {geld:.2f} Euro\")\n",
+     "hint": "Wiederhole die Verzinsung, solange das Ziel noch nicht erreicht ist.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1000",
+        "5",
+        "1500"
+       ],
+       "expected": "Ziel erreicht nach 9 Jahren: 1551.33 Euro"
+      },
+      {
+       "input": [
+        "2000",
+        "3",
+        "2000"
+       ],
+       "expected": "Ziel erreicht nach 0 Jahren: 2000.00 Euro"
+      },
+      {
+       "input": [
+        "500",
+        "10",
+        "1000"
+       ],
+       "expected": "Ziel erreicht nach 8 Jahren: 1071.79 Euro"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm19",
+     "title": "ggT und kgV",
+     "topic": "Algorithmen",
+     "task": "Das Programm liest zwei positive ganze Zahlen ein und gibt ihren größten gemeinsamen Teiler und ihr kleinstes gemeinsames Vielfaches aus.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n12, 18  →  ggT: 6 / kgV: 36\n7, 5  →  ggT: 1 / kgV: 35\n48, 36  →  ggT: 12 / kgV: 144\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "a = int(input(\"Erste Zahl: \"))\nb = int(input(\"Zweite Zahl: \"))\nx, y = a, b\nwhile y != 0:\n    x, y = y, x % y\nprint(f\"ggT: {x}\")\nprint(f\"kgV: {a * b // x}\")\n",
+     "hint": "Ein alter Trick von Euklid: Ersetze immer die größere Zahl durch den Rest. Das kgV folgt dann aus dem ggT.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "12",
+        "18"
+       ],
+       "expected": "ggT: 6\nkgV: 36"
+      },
+      {
+       "input": [
+        "7",
+        "5"
+       ],
+       "expected": "ggT: 1\nkgV: 35"
+      },
+      {
+       "input": [
+        "48",
+        "36"
+       ],
+       "expected": "ggT: 12\nkgV: 144"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [
+      "import math\na = int(input())\nb = int(input())\ng = math.gcd(a, b)\nprint(f\"ggT: {g}\")\nprint(f\"kgV: {a * b // g}\")\n"
+     ],
+     "wrong": []
+    },
+    {
+     "id": "fm20",
+     "title": "Vokale zählen",
+     "topic": "Dictionaries",
+     "task": "Das Programm liest einen Text ein und zählt, wie oft jeder der Vokale a, e, i, o und u vorkommt (Groß- und Kleinschreibung egal). Für jeden Vokal erscheint eine Zeile, z. B. „a: 3“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nEingabe: Programmieren macht Spaß\na: 3\ne: 2\ni: 1\no: 1\nu: 0\n\nEingabe: UHU\na: 0\ne: 0\ni: 0\no: 0\nu: 2\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "text = input(\"Text: \").lower()\nfor v in \"aeiou\":\n    print(f\"{v}: {text.count(v)}\")\n",
+     "hint": "Geh die fünf Vokale nacheinander durch.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Programmieren macht Spaß"
+       ],
+       "expected": "a: 3\ne: 2\ni: 1\no: 1\nu: 0"
+      },
+      {
+       "input": [
+        "UHU"
+       ],
+       "expected": "a: 0\ne: 0\ni: 0\no: 0\nu: 2"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm21",
+     "title": "Primfaktoren",
+     "topic": "Algorithmen",
+     "task": "Jede Zahl ab 2 lässt sich als Produkt von Primzahlen schreiben, zum Beispiel 60 = 2 · 2 · 3 · 5. Das Programm liest eine Zahl ab 2 ein und gibt diese Zerlegung aus, die kleinsten Faktoren zuerst, mit „ · “ dazwischen.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n60  →  60 = 2 · 2 · 3 · 5\n13  →  13 = 13\n1024  →  1024 = 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"Zahl: \"))\nrest = n\nfaktoren = []\nt = 2\nwhile rest > 1:\n    if rest % t == 0:\n        faktoren.append(str(t))\n        rest = rest // t\n    else:\n        t = t + 1\nprint(f\"{n} = \" + \" · \".join(faktoren))\n",
+     "hint": "Teile so lange durch den kleinsten möglichen Teiler, wie es ohne Rest geht. Dann probier den nächsten.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "60"
+       ],
+       "expected": "60 = 2 · 2 · 3 · 5"
+      },
+      {
+       "input": [
+        "13"
+       ],
+       "expected": "13 = 13"
+      },
+      {
+       "input": [
+        "1024"
+       ],
+       "expected": "1024 = 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2"
+      },
+      {
+       "input": [
+        "99"
+       ],
+       "expected": "99 = 3 · 3 · 11"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm22",
+     "title": "Wort-Statistik",
+     "topic": "Texte",
+     "task": "Das Programm liest einen Satz ein und gibt aus, wie viele Wörter er hat, wie viele Zeichen ohne Leerzeichen und wie lang ein Wort im Durchschnitt ist (eine Nachkommastelle).\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nEingabe: Python ist eine tolle Sprache\nWörter: 5\nZeichen ohne Leerzeichen: 25\nDurchschnittliche Wortlänge: 5.0\n\nEingabe: Hallo\nWörter: 1\nZeichen ohne Leerzeichen: 5\nDurchschnittliche Wortlänge: 5.0\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "woerter = input(\"Satz: \").split()\nzeichen = sum(len(w) for w in woerter)\nprint(f\"Wörter: {len(woerter)}\")\nprint(f\"Zeichen ohne Leerzeichen: {zeichen}\")\nprint(f\"Durchschnittliche Wortlänge: {zeichen / len(woerter):.1f}\")\n",
+     "hint": "Zerleg den Satz in Wörter. Die Zeichen zählst du über alle Wörter zusammen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Python ist eine tolle Sprache"
+       ],
+       "expected": "Wörter: 5\nZeichen ohne Leerzeichen: 25\nDurchschnittliche Wortlänge: 5.0"
+      },
+      {
+       "input": [
+        "Hallo"
+       ],
+       "expected": "Wörter: 1\nZeichen ohne Leerzeichen: 5\nDurchschnittliche Wortlänge: 5.0"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm23",
+     "title": "Doppelte entfernen",
+     "topic": "Listen",
+     "task": "Das Programm liest eine Zeile mit Wörtern ein (Leerzeichen dazwischen) und gibt jedes Wort nur einmal aus – in der Reihenfolge, in der es zum ersten Mal vorkommt. Danach steht da, wie viele Doppelte entfernt wurden.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nrot blau rot grün blau rot  →  rot blau grün / Entfernt: 3\neins zwei drei  →  eins zwei drei / Entfernt: 0\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "woerter = input(\"Wörter: \").split()\neinmal = []\nfor w in woerter:\n    if w not in einmal:\n        einmal.append(w)\nprint(\" \".join(einmal))\nprint(f\"Entfernt: {len(woerter) - len(einmal)}\")\n",
+     "hint": "Merk dir, welche Wörter du schon gesehen hast. Die Reihenfolge muss erhalten bleiben.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "rot blau rot grün blau rot"
+       ],
+       "expected": "rot blau grün\nEntfernt: 3"
+      },
+      {
+       "input": [
+        "eins zwei drei"
+       ],
+       "expected": "eins zwei drei\nEntfernt: 0"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [
+      "w = input().split()\ne = list(dict.fromkeys(w))\nprint(*e)\nprint(f\"Entfernt: {len(w) - len(e)}\")\n"
+     ],
+     "wrong": [
+      "w = input().split()\ne = sorted(set(w))\nprint(*e)\nprint(f\"Entfernt: {len(w) - len(e)}\")\n"
+     ]
+    },
+    {
+     "id": "fm24",
+     "title": "Narzisstische Zahlen",
+     "topic": "Schleifen",
+     "task": "Eine dreistellige Zahl ist narzisstisch, wenn die Summe der dritten Potenzen ihrer Ziffern wieder die Zahl selbst ergibt. Gib alle dreistelligen narzisstischen Zahlen in einer Zeile aus:\n\n```\n153 370 371 407\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "treffer = []\nfor zahl in range(100, 1000):\n    h, z, e = zahl // 100, zahl // 10 % 10, zahl % 10\n    if h ** 3 + z ** 3 + e ** 3 == zahl:\n        treffer.append(zahl)\nprint(*treffer)\n",
+     "hint": "Probier alle dreistelligen Zahlen durch und zerleg jede in ihre drei Ziffern.",
+     "compare": "exact",
+     "tests": [
+      {
+       "input": [],
+       "expected": "153 370 371 407"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "(?s)\\A(?!.*(?<![\\w.])(?:153|370|371|407)(?!\\w|\\.\\d))",
+       "message": "Lass das Programm diese Werte selbst ausrechnen, statt sie einzutippen."
+      }
+     ],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fm25",
+     "title": "Taschenrechner",
+     "topic": "Fehler",
+     "task": "Das Programm liest eine Rechnung wie „12 + 3“ ein (Zahl, Leerzeichen, eines der Zeichen + - * /, Leerzeichen, Zahl) und gibt das Ergebnis aus. Bei einer Division durch 0 kommt „Fehler: Division durch 0“, bei einem unbekannten Rechenzeichen „Fehler: unbekanntes Zeichen“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n12 * 3  →  Ergebnis: 36\n7 / 2  →  Ergebnis: 3.5\n5 / 0  →  Fehler: Division durch 0\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "a, op, b = input(\"Rechnung: \").split()\na = float(a)\nb = float(b)\nif op == \"+\":\n    print(f\"Ergebnis: {a + b:g}\")\nelif op == \"-\":\n    print(f\"Ergebnis: {a - b:g}\")\nelif op == \"*\":\n    print(f\"Ergebnis: {a * b:g}\")\nelif op == \"/\":\n    if b == 0:\n        print(\"Fehler: Division durch 0\")\n    else:\n        print(f\"Ergebnis: {a / b:g}\")\nelse:\n    print(\"Fehler: unbekanntes Zeichen\")\n",
+     "hint": "Zerleg die Eingabe in drei Teile und entscheide je nach Rechenzeichen. Den Sonderfall beim Teilen vorher abfangen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "12 * 3"
+       ],
+       "expected": "Ergebnis: 36"
+      },
+      {
+       "input": [
+        "7 / 2"
+       ],
+       "expected": "Ergebnis: 3.5"
+      },
+      {
+       "input": [
+        "5 / 0"
+       ],
+       "expected": "Fehler: Division durch 0"
+      },
+      {
+       "input": [
+        "2 ^ 3"
+       ],
+       "expected": "Fehler: unbekanntes Zeichen"
+      },
+      {
+       "input": [
+        "1.5 - 4"
+       ],
+       "expected": "Ergebnis: -2.5"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    }
+   ]
+  },
+  {
+   "id": "schwer",
+   "title": "Schwer",
+   "description": "Klassische Knobel-Aufgaben aus der Informatik: Verschlüsselung, Prüfziffern, Algorithmen und Klassen.",
+   "exercises": [
+    {
+     "id": "fs01",
+     "title": "Caesar-Verschlüsselung",
+     "topic": "Texte",
+     "task": "Das Programm liest einen Text und eine Verschiebung ein. Jeder Buchstabe von a bis z wird im Alphabet um so viele Stellen weitergeschoben (nach z geht es bei a weiter), die Groß-/Kleinschreibung bleibt erhalten. Alle anderen Zeichen bleiben unverändert. Negative Verschiebungen entschlüsseln.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nHallo, Welt! | 3  →  Kdoor, Zhow!\nKdoor, Zhow! | -3  →  Hallo, Welt!\nxyz, 4  →  bcd\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "text = input(\"Text: \")\nk = int(input(\"Verschiebung: \"))\nergebnis = \"\"\nfor z in text:\n    if \"a\" <= z <= \"z\":\n        ergebnis += chr((ord(z) - 97 + k) % 26 + 97)\n    elif \"A\" <= z <= \"Z\":\n        ergebnis += chr((ord(z) - 65 + k) % 26 + 65)\n    else:\n        ergebnis += z\nprint(ergebnis)\n",
+     "hint": "Jeder Buchstabe hat eine Position im Alphabet. Wenn du über das Ende hinausläufst, hilft dir der Rest einer Division.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Hallo, Welt!",
+        "3"
+       ],
+       "expected": "Kdoor, Zhow!"
+      },
+      {
+       "input": [
+        "Kdoor, Zhow!",
+        "-3"
+       ],
+       "expected": "Hallo, Welt!"
+      },
+      {
+       "input": [
+        "xyz",
+        "4"
+       ],
+       "expected": "bcd"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs02",
+     "title": "Primzahlen bis n",
+     "topic": "Algorithmen",
+     "task": "Das Programm liest eine Zahl n ein und gibt alle Primzahlen bis einschließlich n in einer Zeile aus und danach, wie viele es sind.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n30  →  2 3 5 7 11 13 17 19 23 29 / Anzahl: 10\n\n2  →  2 / Anzahl: 1\n\nEingabe: 100\n2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97\nAnzahl: 25\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"n: \"))\nist_prim = [True] * (n + 1)\nprimzahlen = []\nfor i in range(2, n + 1):\n    if ist_prim[i]:\n        primzahlen.append(i)\n        for v in range(i * i, n + 1, i):\n            ist_prim[v] = False\nprint(*primzahlen)\nprint(f\"Anzahl: {len(primzahlen)}\")\n",
+     "hint": "Eine Primzahl hat genau zwei Teiler. Schneller geht es, wenn du die Vielfachen jeder gefundenen Primzahl wegstreichst.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "30"
+       ],
+       "expected": "2 3 5 7 11 13 17 19 23 29\nAnzahl: 10"
+      },
+      {
+       "input": [
+        "2"
+       ],
+       "expected": "2\nAnzahl: 1"
+      },
+      {
+       "input": [
+        "100"
+       ],
+       "expected": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97\nAnzahl: 25"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [
+      "n = int(input())\np = [z for z in range(2, n + 1) if all(z % t for t in range(2, int(z ** 0.5) + 1))]\nprint(*p)\nprint(f\"Anzahl: {len(p)}\")\n"
+     ],
+     "wrong": []
+    },
+    {
+     "id": "fs03",
+     "title": "Klammern prüfen",
+     "topic": "Algorithmen",
+     "task": "Das Programm liest einen Ausdruck ein und prüft, ob alle runden, eckigen und geschweiften Klammern richtig paarweise geschlossen werden – in der richtigen Reihenfolge. Andere Zeichen werden ignoriert. Ausgabe: „korrekt“ oder „fehlerhaft“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n{[a + (b * c)] - d}  →  korrekt\n(a + b]  →  fehlerhaft\n((x)  →  fehlerhaft\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "paare = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\nstapel = []\nok = True\nfor z in input(\"Ausdruck: \"):\n    if z in \"([{\":\n        stapel.append(z)\n    elif z in paare:\n        if not stapel or stapel.pop() != paare[z]:\n            ok = False\n            break\nif stapel:\n    ok = False\nprint(\"korrekt\" if ok else \"fehlerhaft\")\n",
+     "hint": "Die zuletzt geöffnete Klammer muss zuerst geschlossen werden. Merk dir die offenen Klammern wie auf einem Stapel.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "{[a + (b * c)] - d}"
+       ],
+       "expected": "korrekt"
+      },
+      {
+       "input": [
+        "(a + b]"
+       ],
+       "expected": "fehlerhaft"
+      },
+      {
+       "input": [
+        "((x)"
+       ],
+       "expected": "fehlerhaft"
+      },
+      {
+       "input": [
+        "x)("
+       ],
+       "expected": "fehlerhaft"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": [
+      "t = input()\nprint(\"korrekt\" if t.count(\"(\") == t.count(\")\") and t.count(\"[\") == t.count(\"]\") and t.count(\"{\") == t.count(\"}\") else \"fehlerhaft\")\n"
+     ]
+    },
+    {
+     "id": "fs04",
+     "title": "Luhn-Prüfung",
+     "topic": "Algorithmen",
+     "task": "Viele Kartennummern enthalten eine Prüfziffer nach dem Luhn-Verfahren: Von rechts beginnend wird jede zweite Ziffer verdoppelt (die letzte Ziffer selbst nicht); ist das Ergebnis größer als 9, zieht man 9 ab. Ist die Summe aller Ziffern durch 10 teilbar, ist die Nummer gültig. Das Programm liest eine Nummer ein (Leerzeichen erlaubt) und antwortet mit „Ergebnis: gültig“ oder „Ergebnis: ungültig“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n4539 3195 0343 6467  →  Ergebnis: gültig\n8273 1232 7352 0569  →  Ergebnis: ungültig\n059  →  Ergebnis: gültig\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "nummer = input(\"Nummer: \").replace(\" \", \"\")\nsumme = 0\nfor i, z in enumerate(reversed(nummer)):\n    d = int(z)\n    if i % 2 == 1:\n        d = d * 2\n        if d > 9:\n            d = d - 9\n    summe = summe + d\nprint(\"Ergebnis: gültig\" if summe % 10 == 0 else \"Ergebnis: ungültig\")\n",
+     "hint": "Dreh die Ziffernfolge um, dann ist leichter zu erkennen, welche Stellen verdoppelt werden.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "4539 3195 0343 6467"
+       ],
+       "expected": "Ergebnis: gültig"
+      },
+      {
+       "input": [
+        "8273 1232 7352 0569"
+       ],
+       "expected": "Ergebnis: ungültig"
+      },
+      {
+       "input": [
+        "059"
+       ],
+       "expected": "Ergebnis: gültig"
+      },
+      {
+       "input": [
+        "095"
+       ],
+       "expected": "Ergebnis: ungültig"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs05",
+     "title": "Anagramme",
+     "topic": "Texte",
+     "task": "Zwei Wörter sind Anagramme, wenn sie aus genau denselben Buchstaben bestehen, wie „Lager“ und „Regal“. Groß-/Kleinschreibung und Leerzeichen spielen keine Rolle. Das Programm liest zwei Wörter ein und antwortet mit „Anagramm: ja“ oder „Anagramm: nein“.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nLager, Regal  →  Anagramm: ja\nHallo, Halo  →  Anagramm: nein\nLampe, Palme  →  Anagramm: ja\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "a = input(\"Erstes Wort: \").lower().replace(\" \", \"\")\nb = input(\"Zweites Wort: \").lower().replace(\" \", \"\")\nprint(\"Anagramm: ja\" if sorted(a) == sorted(b) else \"Anagramm: nein\")\n",
+     "hint": "Wenn du die Buchstaben beider Wörter ordnest, kannst du sie direkt vergleichen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Lager",
+        "Regal"
+       ],
+       "expected": "Anagramm: ja"
+      },
+      {
+       "input": [
+        "Hallo",
+        "Halo"
+       ],
+       "expected": "Anagramm: nein"
+      },
+      {
+       "input": [
+        "Lampe",
+        "Palme"
+       ],
+       "expected": "Anagramm: ja"
+      },
+      {
+       "input": [
+        "Ofen",
+        "Ofen s"
+       ],
+       "expected": "Anagramm: nein"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": [
+      "a = input().lower()\nb = input().lower()\nprint(\"Anagramm: ja\" if set(a) == set(b) else \"Anagramm: nein\")\n"
+     ]
+    },
+    {
+     "id": "fs06",
+     "title": "Worthäufigkeit",
+     "topic": "Dictionaries",
+     "task": "Das Programm liest einen Text ein und gibt die drei häufigsten Wörter mit ihrer Anzahl aus. Groß-/Kleinschreibung und die Satzzeichen . , ! ? zählen nicht. Bei gleicher Anzahl kommt das Wort zuerst, das im Text früher auftaucht.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nDer Hund und die Katze. Der Hund bellt, die Katze nicht! Der Rest schläft.  →  der: 3 / hund: 2 / die: 2\neins zwei zwei drei drei drei  →  drei: 3 / zwei: 2 / eins: 1\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "text = input(\"Text: \").lower()\nfor z in \".,!?\":\n    text = text.replace(z, \"\")\nzaehler = {}\nfor w in text.split():\n    zaehler[w] = zaehler.get(w, 0) + 1\nliste = sorted(zaehler.items(), key=lambda p: -p[1])\nfor wort, anzahl in liste[:3]:\n    print(f\"{wort}: {anzahl}\")\n",
+     "hint": "Zähl zuerst jedes Wort. Beim Sortieren hilft dir, dass Python bei Gleichstand die bisherige Reihenfolge behält.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Der Hund und die Katze. Der Hund bellt, die Katze nicht! Der Rest schläft."
+       ],
+       "expected": "der: 3\nhund: 2\ndie: 2"
+      },
+      {
+       "input": [
+        "eins zwei zwei drei drei drei"
+       ],
+       "expected": "drei: 3\nzwei: 2\neins: 1"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs07",
+     "title": "Lauflängenkodierung",
+     "topic": "Texte",
+     "task": "Bei der Lauflängenkodierung wird jede Folge gleicher Zeichen durch das Zeichen und die Länge der Folge ersetzt: aus „aaabcc“ wird „a3b1c2“. Das Programm liest einen Text ein und gibt ihn kodiert aus.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\naaabcc  →  a3b1c2\nWWWWWWBWWW  →  W6B1W3\nx  →  x1\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "text = input(\"Text: \")\nergebnis = \"\"\ni = 0\nwhile i < len(text):\n    j = i\n    while j < len(text) and text[j] == text[i]:\n        j += 1\n    ergebnis += text[i] + str(j - i)\n    i = j\nprint(ergebnis)\n",
+     "hint": "Merk dir, welches Zeichen gerade läuft und wie oft es schon kam. Wechselt das Zeichen, ist die Folge fertig.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "aaabcc"
+       ],
+       "expected": "a3b1c2"
+      },
+      {
+       "input": [
+        "WWWWWWBWWW"
+       ],
+       "expected": "W6B1W3"
+      },
+      {
+       "input": [
+        "x"
+       ],
+       "expected": "x1"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [
+      "from itertools import groupby\nprint(\"\".join(k + str(len(list(g))) for k, g in groupby(input())))\n"
+     ],
+     "wrong": []
+    },
+    {
+     "id": "fs08",
+     "title": "Lauflängen entpacken",
+     "topic": "Texte",
+     "task": "Jetzt umgekehrt: Das Programm liest einen kodierten Text wie „a3b1c12“ ein (Zeichen, dann eine ein- oder mehrstellige Anzahl) und gibt den ursprünglichen Text aus.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\na3b1c2  →  aaabcc\nx12  →  xxxxxxxxxxxx\nW6B1W3  →  WWWWWWBWWW\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "kodiert = input(\"Kodiert: \")\nergebnis = \"\"\ni = 0\nwhile i < len(kodiert):\n    zeichen = kodiert[i]\n    i += 1\n    zahl = \"\"\n    while i < len(kodiert) and kodiert[i].isdigit():\n        zahl += kodiert[i]\n        i += 1\n    ergebnis += zeichen * int(zahl)\nprint(ergebnis)\n",
+     "hint": "Die Anzahl kann mehrere Ziffern haben. Lies Ziffern, solange welche kommen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "a3b1c2"
+       ],
+       "expected": "aaabcc"
+      },
+      {
+       "input": [
+        "x12"
+       ],
+       "expected": "xxxxxxxxxxxx"
+      },
+      {
+       "input": [
+        "W6B1W3"
+       ],
+       "expected": "WWWWWWBWWW"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": [
+      "k = input()\nprint(\"\".join(k[i] * int(k[i + 1]) for i in range(0, len(k), 2)))\n"
+     ]
+    },
+    {
+     "id": "fs09",
+     "title": "Brüche addieren",
+     "topic": "Klassen",
+     "task": "Das Programm liest zwei Brüche im Format „Zähler/Nenner“ ein, addiert sie und gibt das Ergebnis vollständig gekürzt aus. Ist der Nenner danach 1, erscheint nur die ganze Zahl.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n1/2, 1/3  →  1/2 + 1/3 = 5/6\n3/4, 1/4  →  3/4 + 1/4 = 1\n2/6, 1/6  →  1/3 + 1/6 = 1/2\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "from math import gcd\n\n\nclass Bruch:\n    def __init__(self, z, n):\n        g = gcd(z, n)\n        self.z = z // g\n        self.n = n // g\n\n    def plus(self, other):\n        return Bruch(self.z * other.n + other.z * self.n, self.n * other.n)\n\n    def __str__(self):\n        return str(self.z) if self.n == 1 else f\"{self.z}/{self.n}\"\n\n\ndef lesen(text):\n    z, n = text.split(\"/\")\n    return Bruch(int(z), int(n))\n\n\na = lesen(input(\"Erster Bruch: \"))\nb = lesen(input(\"Zweiter Bruch: \"))\nprint(f\"{a} + {b} = {a.plus(b)}\")\n",
+     "hint": "Bring beide Brüche auf einen gemeinsamen Nenner. Gekürzt wird mit dem größten gemeinsamen Teiler.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1/2",
+        "1/3"
+       ],
+       "expected": "1/2 + 1/3 = 5/6"
+      },
+      {
+       "input": [
+        "3/4",
+        "1/4"
+       ],
+       "expected": "3/4 + 1/4 = 1"
+      },
+      {
+       "input": [
+        "2/6",
+        "1/6"
+       ],
+       "expected": "1/3 + 1/6 = 1/2"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bclass\\s+\\w+",
+       "message": "Bau dir für die Dinge in der Aufgabe eine eigene Klasse."
+      }
+     ],
+     "alternatives": [
+      "from fractions import Fraction\nclass B:\n    pass\na = Fraction(input())\nb = Fraction(input())\nprint(f\"{a} + {b} = {a + b}\")\n"
+     ],
+     "wrong": []
+    },
+    {
+     "id": "fs10",
+     "title": "Binärzahlen",
+     "topic": "Algorithmen",
+     "task": "Das Programm liest eine ganze Zahl ab 0 ein und gibt sie im Zweiersystem aus, außerdem die Anzahl der Einsen darin. Die Umrechnung soll ohne fertige Umrechnungsfunktion von Python klappen.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n13  →  Binär: 1101 / Einsen: 3\n0  →  Binär: 0 / Einsen: 0\n255  →  Binär: 11111111 / Einsen: 8\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"Zahl: \"))\nbinaer = \"\"\nif n == 0:\n    binaer = \"0\"\nwhile n > 0:\n    binaer = str(n % 2) + binaer\n    n = n // 2\nprint(f\"Binär: {binaer}\")\nprint(f\"Einsen: {binaer.count('1')}\")\n",
+     "hint": "Teile immer wieder durch 2 und notiere den Rest. Die Reste ergeben die Binärzahl – von hinten gelesen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "13"
+       ],
+       "expected": "Binär: 1101\nEinsen: 3"
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "Binär: 0\nEinsen: 0"
+      },
+      {
+       "input": [
+        "255"
+       ],
+       "expected": "Binär: 11111111\nEinsen: 8"
+      },
+      {
+       "input": [
+        "1024"
+       ],
+       "expected": "Binär: 10000000000\nEinsen: 1"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "(?s)\\A(?!.*\\b(?:bin|format)\\s*\\()(?!.*:b\\})",
+       "message": "Die Umrechnung soll ohne fertige Umrechnungsfunktion passieren.",
+       "raw": true
+      }
+     ],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs11",
+     "title": "Tic-Tac-Toe-Schiedsrichter",
+     "topic": "Listen",
+     "task": "Das Programm liest drei Zeilen eines Tic-Tac-Toe-Felds ein, jede mit drei Zeichen aus X, O und - (leer), z. B. „XO-“. Es gibt aus, wer gewonnen hat („X gewinnt!“ oder „O gewinnt!“), sonst „Unentschieden.“ wenn das Feld voll ist, sonst „Das Spiel läuft noch.“\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nXOX, OXO, --X  →  X gewinnt!\nOXX, OX-, O--  →  O gewinnt!\nXOX, XOO, OXX  →  Unentschieden.\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "feld = [input(f\"Zeile {i + 1}: \") for i in range(3)]\nlinien = []\nfor i in range(3):\n    linien.append(feld[i])\n    linien.append(feld[0][i] + feld[1][i] + feld[2][i])\nlinien.append(feld[0][0] + feld[1][1] + feld[2][2])\nlinien.append(feld[0][2] + feld[1][1] + feld[2][0])\nif \"XXX\" in linien:\n    print(\"X gewinnt!\")\nelif \"OOO\" in linien:\n    print(\"O gewinnt!\")\nelif \"-\" not in \"\".join(feld):\n    print(\"Unentschieden.\")\nelse:\n    print(\"Das Spiel läuft noch.\")\n",
+     "hint": "Es gibt acht Linien: drei Zeilen, drei Spalten und zwei Diagonalen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "XOX",
+        "OXO",
+        "--X"
+       ],
+       "expected": "X gewinnt!"
+      },
+      {
+       "input": [
+        "OXX",
+        "OX-",
+        "O--"
+       ],
+       "expected": "O gewinnt!"
+      },
+      {
+       "input": [
+        "XOX",
+        "XOO",
+        "OXX"
+       ],
+       "expected": "Unentschieden."
+      },
+      {
+       "input": [
+        "X--",
+        "-O-",
+        "---"
+       ],
+       "expected": "Das Spiel läuft noch."
+      },
+      {
+       "input": [
+        "-OX",
+        "-XO",
+        "XO-"
+       ],
+       "expected": "X gewinnt!"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs12",
+     "title": "Rangliste",
+     "topic": "Klassen",
+     "task": "Das Programm liest Spielergebnisse ein, jeweils „Name Punkte Sekunden“ in einer Zeile, bis eine leere Zeile kommt. Danach gibt es die Rangliste aus: mehr Punkte zuerst, bei gleichen Punkten gewinnt die kürzere Zeit. Format: „1. Name – Punkte Punkte, Sekunden s“.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nEingabe: Mia 80 95 | Ben 95 120 | Ali 80 70 | (leer)\n1. Ben – 95 Punkte, 120 s\n2. Ali – 80 Punkte, 70 s\n3. Mia – 80 Punkte, 95 s\n\nSolo 10 10 | (leer)  →  1. Solo – 10 Punkte, 10 s\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "class Ergebnis:\n    def __init__(self, name, punkte, zeit):\n        self.name = name\n        self.punkte = punkte\n        self.zeit = zeit\n\n\nliste = []\nwhile True:\n    zeile = input(\"Ergebnis: \")\n    if zeile == \"\":\n        break\n    name, p, s = zeile.split()\n    liste.append(Ergebnis(name, int(p), int(s)))\nliste.sort(key=lambda e: (-e.punkte, e.zeit))\nfor platz, e in enumerate(liste, 1):\n    print(f\"{platz}. {e.name} – {e.punkte} Punkte, {e.zeit} s\")\n",
+     "hint": "Sortiere nach zwei Merkmalen. Eines davon soll absteigend, das andere aufsteigend sein.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Mia 80 95",
+        "Ben 95 120",
+        "Ali 80 70",
+        ""
+       ],
+       "expected": "1. Ben – 95 Punkte, 120 s\n2. Ali – 80 Punkte, 70 s\n3. Mia – 80 Punkte, 95 s"
+      },
+      {
+       "input": [
+        "Solo 10 10",
+        ""
+       ],
+       "expected": "1. Solo – 10 Punkte, 10 s"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bclass\\s+\\w+",
+       "message": "Bau dir für die Dinge in der Aufgabe eine eigene Klasse."
+      }
+     ],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs13",
+     "title": "Zeiten addieren",
+     "topic": "Rechnen",
+     "task": "Das Programm liest Zeitdauern im Format „Stunden:Minuten“ ein (z. B. „1:45“), bis eine leere Zeile kommt. Es gibt die Gesamtdauer als „Gesamt: 3:05“ aus – Minuten immer zweistellig.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n1:45, 0:50, 0:30, (leer)  →  Gesamt: 3:05\n10:05, (leer)  →  Gesamt: 10:05\n0:59, 0:01, (leer)  →  Gesamt: 1:00\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "gesamt = 0\nwhile True:\n    zeile = input(\"Dauer: \")\n    if zeile == \"\":\n        break\n    h, m = zeile.split(\":\")\n    gesamt += int(h) * 60 + int(m)\nprint(f\"Gesamt: {gesamt // 60}:{gesamt % 60:02d}\")\n",
+     "hint": "Rechne alles in Minuten und erst ganz am Ende zurück.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "1:45",
+        "0:50",
+        "0:30",
+        ""
+       ],
+       "expected": "Gesamt: 3:05"
+      },
+      {
+       "input": [
+        "10:05",
+        ""
+       ],
+       "expected": "Gesamt: 10:05"
+      },
+      {
+       "input": [
+        "0:59",
+        "0:01",
+        ""
+       ],
+       "expected": "Gesamt: 1:00"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs14",
+     "title": "Römisch zu Zahl",
+     "topic": "Algorithmen",
+     "task": "Das Programm liest eine römische Zahl ein (z. B. MCMXCIV) und gibt sie als normale Zahl aus. Steht ein kleineres Zeichen vor einem größeren, wird es abgezogen.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nMCMXCIV  →  1994\nIV  →  4\nMMXXVI  →  2026\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "werte = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\nr = input(\"Römisch: \").upper()\nsumme = 0\nfor i in range(len(r)):\n    w = werte[r[i]]\n    if i + 1 < len(r) and werte[r[i + 1]] > w:\n        summe -= w\n    else:\n        summe += w\nprint(summe)\n",
+     "hint": "Vergleiche jedes Zeichen mit seinem rechten Nachbarn.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "MCMXCIV"
+       ],
+       "expected": "1994"
+      },
+      {
+       "input": [
+        "IV"
+       ],
+       "expected": "4"
+      },
+      {
+       "input": [
+        "MMXXVI"
+       ],
+       "expected": "2026"
+      },
+      {
+       "input": [
+        "XLII"
+       ],
+       "expected": "42"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs15",
+     "title": "Wochentag berechnen",
+     "topic": "Algorithmen",
+     "task": "Das Programm liest ein Datum im Format TT.MM.JJJJ ein und gibt den Wochentag auf Deutsch aus, z. B. „Samstag“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n05.12.2026  →  Samstag\n01.01.2000  →  Samstag\n24.12.1990  →  Montag\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "import datetime\nt, m, j = input(\"Datum: \").split(\".\")\ntage = [\"Montag\", \"Dienstag\", \"Mittwoch\", \"Donnerstag\", \"Freitag\", \"Samstag\", \"Sonntag\"]\nprint(tage[datetime.date(int(j), int(m), int(t)).weekday()])\n",
+     "hint": "Du kannst selbst rechnen (z. B. mit der Formel von Zeller) oder dir von einem Modul helfen lassen. Die Namen der Tage musst du selbst liefern.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "05.12.2026"
+       ],
+       "expected": "Samstag"
+      },
+      {
+       "input": [
+        "01.01.2000"
+       ],
+       "expected": "Samstag"
+      },
+      {
+       "input": [
+        "24.12.1990"
+       ],
+       "expected": "Montag"
+      },
+      {
+       "input": [
+        "29.02.2024"
+       ],
+       "expected": "Donnerstag"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [
+      "t, m, j = map(int, input().split(\".\"))\nif m < 3:\n    m += 12\n    j -= 1\nk, J = j % 100, j // 100\nh = (t + 13 * (m + 1) // 5 + k + k // 4 + J // 4 + 5 * J) % 7\nprint([\"Samstag\", \"Sonntag\", \"Montag\", \"Dienstag\", \"Mittwoch\", \"Donnerstag\", \"Freitag\"][h])\n"
+     ],
+     "wrong": []
+    },
+    {
+     "id": "fs16",
+     "title": "Pascalsches Dreieck",
+     "topic": "Listen",
+     "task": "Im Pascalschen Dreieck beginnt und endet jede Zeile mit 1, jede andere Zahl ist die Summe der beiden Zahlen schräg darüber. Das Programm liest die Anzahl der Zeilen ein und gibt das Dreieck aus, Zahlen durch Leerzeichen getrennt (ohne Einrückung). Darunter steht die Summe der letzten Zeile.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nEingabe: 5\n1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\nSumme der letzten Zeile: 16\n\n1  →  1 / Summe der letzten Zeile: 1\n\nEingabe: 8\n1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n1 5 10 10 5 1\n1 6 15 20 15 6 1\n1 7 21 35 35 21 7 1\nSumme der letzten Zeile: 128\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"Zeilen: \"))\nzeile = [1]\nfor i in range(n):\n    print(*zeile)\n    letzte = zeile\n    zeile = [1] + [zeile[k] + zeile[k + 1] for k in range(len(zeile) - 1)] + [1]\nprint(f\"Summe der letzten Zeile: {sum(letzte)}\")\n",
+     "hint": "Jede Zeile lässt sich aus der vorherigen berechnen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "5"
+       ],
+       "expected": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\nSumme der letzten Zeile: 16"
+      },
+      {
+       "input": [
+        "1"
+       ],
+       "expected": "1\nSumme der letzten Zeile: 1"
+      },
+      {
+       "input": [
+        "8"
+       ],
+       "expected": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n1 5 10 10 5 1\n1 6 15 20 15 6 1\n1 7 21 35 35 21 7 1\nSumme der letzten Zeile: 128"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs17",
+     "title": "Morsecode",
+     "topic": "Dictionaries",
+     "task": "Das Programm liest einen Text aus Buchstaben (A bis Z) und Leerzeichen ein und gibt ihn als Morsecode aus. Zwischen Buchstaben steht ein Leerzeichen, zwischen Wörtern ein „/“ mit Leerzeichen davor und danach.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nSOS  →  ... --- ...\nHallo Welt  →  .... .- .-.. .-.. --- / .-- . .-.. -\nPython macht Spass  →  .--. -.-- - .... --- -. / -- .- -.-. .... - / ... .--. .- ... ...\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "morse = {\"A\": \".-\", \"B\": \"-...\", \"C\": \"-.-.\", \"D\": \"-..\", \"E\": \".\", \"F\": \"..-.\", \"G\": \"--.\", \"H\": \"....\", \"I\": \"..\",\n         \"J\": \".---\", \"K\": \"-.-\", \"L\": \".-..\", \"M\": \"--\", \"N\": \"-.\", \"O\": \"---\", \"P\": \".--.\", \"Q\": \"--.-\", \"R\": \".-.\",\n         \"S\": \"...\", \"T\": \"-\", \"U\": \"..-\", \"V\": \"...-\", \"W\": \".--\", \"X\": \"-..-\", \"Y\": \"-.--\", \"Z\": \"--..\"}\nwoerter = input(\"Text: \").upper().split()\nprint(\" / \".join(\" \".join(morse[b] for b in w) for w in woerter))\n",
+     "hint": "Leg eine Übersetzungstabelle an. Wörter und Buchstaben werden unterschiedlich getrennt.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "SOS"
+       ],
+       "expected": "... --- ..."
+      },
+      {
+       "input": [
+        "Hallo Welt"
+       ],
+       "expected": ".... .- .-.. .-.. --- / .-- . .-.. -"
+      },
+      {
+       "input": [
+        "Python macht Spass"
+       ],
+       "expected": ".--. -.-- - .... --- -. / -- .- -.-. .... - / ... .--. .- ... ..."
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs18",
+     "title": "Pangramm-Prüfer",
+     "topic": "Mengen",
+     "task": "Ein Pangramm enthält jeden Buchstaben von a bis z mindestens einmal. Das Programm liest einen Satz ein und antwortet mit „Pangramm!“ oder nennt die fehlenden Buchstaben in alphabetischer Reihenfolge, z. B. „Es fehlen: q, x, y“.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nFranz jagt im komplett verwahrlosten Taxi quer durch Bayern  →  Pangramm!\nHallo Welt  →  Es fehlen: b, c, d, f, g, i, j, k, m, n, p, q, r, s, u, v, x, y, z\nThe quick brown fox jumps over the lazy dog  →  Pangramm!\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "satz = set(input(\"Satz: \").lower())\nfehlend = [b for b in \"abcdefghijklmnopqrstuvwxyz\" if b not in satz]\nif fehlend:\n    print(\"Es fehlen: \" + \", \".join(fehlend))\nelse:\n    print(\"Pangramm!\")\n",
+     "hint": "Prüf jeden Buchstaben des Alphabets einzeln.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern"
+       ],
+       "expected": "Pangramm!"
+      },
+      {
+       "input": [
+        "Hallo Welt"
+       ],
+       "expected": "Es fehlen: b, c, d, f, g, i, j, k, m, n, p, q, r, s, u, v, x, y, z"
+      },
+      {
+       "input": [
+        "The quick brown fox jumps over the lazy dog"
+       ],
+       "expected": "Pangramm!"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs19",
+     "title": "Zahl in Worten",
+     "topic": "Funktionen",
+     "task": "Das Programm liest eine Zahl von 0 bis 999 ein und schreibt sie auf Deutsch in Worten, klein und zusammen, wie man es auf einen Scheck schreibt: 21 → einundzwanzig, 101 → einhunderteins, 300 → dreihundert.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n21  →  einundzwanzig\n101  →  einhunderteins\n300  →  dreihundert\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "EINER = [\"null\", \"eins\", \"zwei\", \"drei\", \"vier\", \"fünf\", \"sechs\", \"sieben\", \"acht\", \"neun\", \"zehn\",\n         \"elf\", \"zwölf\", \"dreizehn\", \"vierzehn\", \"fünfzehn\", \"sechzehn\", \"siebzehn\", \"achtzehn\", \"neunzehn\"]\nZEHNER = [\"\", \"\", \"zwanzig\", \"dreißig\", \"vierzig\", \"fünfzig\", \"sechzig\", \"siebzig\", \"achtzig\", \"neunzig\"]\n\n\ndef bis_99(n):\n    if n < 20:\n        return EINER[n]\n    e, z = n % 10, n // 10\n    if e == 0:\n        return ZEHNER[z]\n    vorne = \"ein\" if e == 1 else EINER[e]\n    return vorne + \"und\" + ZEHNER[z]\n\n\ndef in_worten(n):\n    if n < 100:\n        return bis_99(n)\n    h, rest = n // 100, n % 100\n    text = (\"ein\" if h == 1 else EINER[h]) + \"hundert\"\n    if rest > 0:\n        text += bis_99(rest)\n    return text\n\n\nprint(in_worten(int(input(\"Zahl: \"))))\n",
+     "hint": "Zerlege die Zahl in Hunderter, Zehner und Einer. Achtung: Bei zusammengesetzten Zahlen wird aus „eins“ ein „ein“.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "21"
+       ],
+       "expected": "einundzwanzig"
+      },
+      {
+       "input": [
+        "101"
+       ],
+       "expected": "einhunderteins"
+      },
+      {
+       "input": [
+        "300"
+       ],
+       "expected": "dreihundert"
+      },
+      {
+       "input": [
+        "0"
+       ],
+       "expected": "null"
+      },
+      {
+       "input": [
+        "999"
+       ],
+       "expected": "neunhundertneunundneunzig"
+      },
+      {
+       "input": [
+        "17"
+       ],
+       "expected": "siebzehn"
+      },
+      {
+       "input": [
+        "161"
+       ],
+       "expected": "einhunderteinundsechzig"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs20",
+     "title": "Game of Life",
+     "topic": "Listen",
+     "task": "Im „Spiel des Lebens“ ist jede Zelle lebendig (#) oder tot (.). Eine lebende Zelle überlebt mit 2 oder 3 lebenden Nachbarn, sonst stirbt sie. Eine tote Zelle wird mit genau 3 lebenden Nachbarn lebendig. Nachbarn sind die bis zu 8 umliegenden Zellen; außerhalb des Felds ist alles tot. Das Programm liest ein 5×5-Feld (5 Zeilen) ein und gibt die nächste Generation aus.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nEingabe: ....., ..#.., ..#.., ..#.., .....\n.....\n.....\n.###.\n.....\n.....\n\nEingabe: .#..., ..#.., ###.., ....., .....\n.....\n#.#..\n.##..\n.#...\n.....\n\nEingabe: ##..., ##..., ....., ....., ....#\n##...\n##...\n.....\n.....\n.....\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "feld = [input(f\"Zeile {i + 1}: \") for i in range(5)]\nfor r in range(5):\n    neu = \"\"\n    for s in range(5):\n        nachbarn = 0\n        for dr in (-1, 0, 1):\n            for ds in (-1, 0, 1):\n                if (dr or ds) and 0 <= r + dr < 5 and 0 <= s + ds < 5 and feld[r + dr][s + ds] == \"#\":\n                    nachbarn += 1\n        lebt = feld[r][s] == \"#\"\n        neu += \"#\" if nachbarn == 3 or (lebt and nachbarn == 2) else \".\"\n    print(neu)\n",
+     "hint": "Berechne jede Zelle der neuen Generation nur aus dem alten Feld – verändere das alte Feld nicht, während du zählst.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        ".....",
+        "..#..",
+        "..#..",
+        "..#..",
+        "....."
+       ],
+       "expected": ".....\n.....\n.###.\n.....\n....."
+      },
+      {
+       "input": [
+        ".#...",
+        "..#..",
+        "###..",
+        ".....",
+        "....."
+       ],
+       "expected": ".....\n#.#..\n.##..\n.#...\n....."
+      },
+      {
+       "input": [
+        "##...",
+        "##...",
+        ".....",
+        ".....",
+        "....#"
+       ],
+       "expected": "##...\n##...\n.....\n.....\n....."
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs21",
+     "title": "Vigenère-Verschlüsselung",
+     "topic": "Texte",
+     "task": "Bei der Vigenère-Verschlüsselung wird jeder Buchstabe um einen anderen Betrag verschoben: Das Schlüsselwort gibt ihn vor (A = 0, B = 1, … Z = 25) und wiederholt sich immer wieder. Das Programm liest einen Text aus Großbuchstaben (ohne Leerzeichen) und ein Schlüsselwort aus Großbuchstaben ein und gibt den verschlüsselten Text aus.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nANGRIFFIMMORGENGRAUEN, KEY  →  KREBMDPMKWSPQILQVYEIL\nHALLO, B  →  IBMMP\nPYTHON, AAA  →  PYTHON\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "text = input(\"Text: \")\nschluessel = input(\"Schlüssel: \")\nergebnis = \"\"\nfor i, z in enumerate(text):\n    k = ord(schluessel[i % len(schluessel)]) - 65\n    ergebnis += chr((ord(z) - 65 + k) % 26 + 65)\nprint(ergebnis)\n",
+     "hint": "Welcher Schlüsselbuchstabe gehört zur Stelle i? Der Rest einer Division hilft beim Wiederholen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "ANGRIFFIMMORGENGRAUEN",
+        "KEY"
+       ],
+       "expected": "KREBMDPMKWSPQILQVYEIL"
+      },
+      {
+       "input": [
+        "HALLO",
+        "B"
+       ],
+       "expected": "IBMMP"
+      },
+      {
+       "input": [
+        "PYTHON",
+        "AAA"
+       ],
+       "expected": "PYTHON"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs22",
+     "title": "Zahlensysteme",
+     "topic": "Algorithmen",
+     "task": "Das Programm liest eine ganze Zahl ab 0 und eine Basis von 2 bis 16 ein und gibt die Zahl in diesem Zahlensystem aus. Für die Werte 10 bis 15 stehen die Großbuchstaben A bis F. Eine fertige Umrechnungsfunktion von Python ist nicht erlaubt.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n255, 16  →  FF\n10, 2  →  1010\n0, 8  →  0\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "n = int(input(\"Zahl: \"))\nbasis = int(input(\"Basis: \"))\nziffern = \"0123456789ABCDEF\"\nergebnis = \"\"\nif n == 0:\n    ergebnis = \"0\"\nwhile n > 0:\n    ergebnis = ziffern[n % basis] + ergebnis\n    n = n // basis\nprint(ergebnis)\n",
+     "hint": "Wie beim Zweiersystem: Immer wieder durch die Basis teilen und die Reste von hinten lesen.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "255",
+        "16"
+       ],
+       "expected": "FF"
+      },
+      {
+       "input": [
+        "10",
+        "2"
+       ],
+       "expected": "1010"
+      },
+      {
+       "input": [
+        "0",
+        "8"
+       ],
+       "expected": "0"
+      },
+      {
+       "input": [
+        "2026",
+        "7"
+       ],
+       "expected": "5623"
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "(?s)\\A(?!.*\\b(?:bin|hex|oct|format)\\s*\\()(?!.*:[box]\\})",
+       "message": "Die Umrechnung soll ohne fertige Umrechnungsfunktion passieren.",
+       "raw": true
+      }
+     ],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs23",
+     "title": "UPN-Rechner",
+     "topic": "Listen",
+     "task": "In der umgekehrten polnischen Notation (UPN) steht das Rechenzeichen hinter seinen beiden Zahlen: „3 4 + 2 *“ bedeutet (3 + 4) · 2 = 14. Das Programm liest einen solchen Ausdruck ein (alles durch Leerzeichen getrennt, Rechenzeichen + - * /) und gibt das Ergebnis aus.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n3 4 + 2 *  →  Ergebnis: 14\n5 1 2 + 4 * + 3 -  →  Ergebnis: 14\n10 4 /  →  Ergebnis: 2.5\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "stapel = []\nfor teil in input(\"Ausdruck: \").split():\n    if teil in \"+-*/\":\n        b = stapel.pop()\n        a = stapel.pop()\n        if teil == \"+\":\n            stapel.append(a + b)\n        elif teil == \"-\":\n            stapel.append(a - b)\n        elif teil == \"*\":\n            stapel.append(a * b)\n        else:\n            stapel.append(a / b)\n    else:\n        stapel.append(float(teil))\nprint(f\"Ergebnis: {stapel[0]:g}\")\n",
+     "hint": "Zahlen legst du auf einen Stapel. Kommt ein Rechenzeichen, nimmst du die obersten zwei herunter – Achtung bei der Reihenfolge.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "3 4 + 2 *"
+       ],
+       "expected": "Ergebnis: 14"
+      },
+      {
+       "input": [
+        "5 1 2 + 4 * + 3 -"
+       ],
+       "expected": "Ergebnis: 14"
+      },
+      {
+       "input": [
+        "10 4 /"
+       ],
+       "expected": "Ergebnis: 2.5"
+      },
+      {
+       "input": [
+        "2 3 4 * -"
+       ],
+       "expected": "Ergebnis: -10"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs24",
+     "title": "Konto mit Verlauf",
+     "topic": "Klassen",
+     "task": "Das Programm verwaltet ein Konto (Start: 0 Euro) über Befehle, einer pro Zeile: „ein BETRAG“ zahlt ein, „ab BETRAG“ hebt ab (bei zu wenig Guthaben kommt „Nicht genug Guthaben.“), „stand“ zeigt den Kontostand, „ende“ beendet. Am Ende werden alle erfolgreichen Buchungen nummeriert aufgelistet, z. B. „1. +50.00“.\n\nFragen vor den Eingaben sind erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\nEingabe: ein 50 | ab 20 | ab 100 | stand | ein 12.5 | ende\nNicht genug Guthaben.\nKontostand: 30.00 Euro\n1. +50.00\n2. -20.00\n3. +12.50\n\nstand | ab 1 | ende  →  Kontostand: 0.00 Euro / Nicht genug Guthaben.\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "class Konto:\n    def __init__(self):\n        self.stand = 0.0\n        self.verlauf = []\n\n    def einzahlen(self, betrag):\n        self.stand += betrag\n        self.verlauf.append(betrag)\n\n    def abheben(self, betrag):\n        if betrag > self.stand:\n            print(\"Nicht genug Guthaben.\")\n        else:\n            self.stand -= betrag\n            self.verlauf.append(-betrag)\n\n\nkonto = Konto()\nwhile True:\n    teile = input(\"Befehl: \").split()\n    if teile[0] == \"ende\":\n        break\n    if teile[0] == \"stand\":\n        print(f\"Kontostand: {konto.stand:.2f} Euro\")\n    elif teile[0] == \"ein\":\n        konto.einzahlen(float(teile[1]))\n    elif teile[0] == \"ab\":\n        konto.abheben(float(teile[1]))\nfor nr, b in enumerate(konto.verlauf, 1):\n    print(f\"{nr}. {b:+.2f}\")\n",
+     "hint": "Das Konto merkt sich Stand und Buchungen selbst. Abgelehnte Abhebungen landen nicht im Verlauf.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "ein 50",
+        "ab 20",
+        "ab 100",
+        "stand",
+        "ein 12.5",
+        "ende"
+       ],
+       "expected": "Nicht genug Guthaben.\nKontostand: 30.00 Euro\n1. +50.00\n2. -20.00\n3. +12.50"
+      },
+      {
+       "input": [
+        "stand",
+        "ab 1",
+        "ende"
+       ],
+       "expected": "Kontostand: 0.00 Euro\nNicht genug Guthaben."
+      }
+     ],
+     "requirements": [
+      {
+       "pattern": "\\bclass\\s+\\w+",
+       "message": "Bau dir für die Dinge in der Aufgabe eine eigene Klasse."
+      }
+     ],
+     "alternatives": [],
+     "wrong": []
+    },
+    {
+     "id": "fs25",
+     "title": "Längste Steigung",
+     "topic": "Listen",
+     "task": "Das Programm liest eine Zeile mit ganzen Zahlen ein (Leerzeichen dazwischen) und findet die längste zusammenhängende Strecke, in der jede Zahl größer ist als die davor. Ausgegeben werden die Länge und die Zahlen dieser Strecke; bei Gleichstand gewinnt die erste.\n\nEine Frage vor der Eingabe ist erlaubt.\n\nBeispiele (Eingabe  →  Ausgabe):\n\n```\n5 1 2 3 2 4 6 8 1  →  Länge: 4 / 2 4 6 8\n9 7 5  →  Länge: 1 / 9\n1 2 1 2  →  Länge: 2 / 1 2\n```",
+     "starter": "# Schreib hier deinen Code\n",
+     "solution": "zahlen = [int(t) for t in input(\"Zahlen: \").split()]\nbeste = [zahlen[0]]\naktuell = [zahlen[0]]\nfor z in zahlen[1:]:\n    if z > aktuell[-1]:\n        aktuell.append(z)\n    else:\n        aktuell = [z]\n    if len(aktuell) > len(beste):\n        beste = list(aktuell)\nprint(f\"Länge: {len(beste)}\")\nprint(*beste)\n",
+     "hint": "Geh die Zahlen der Reihe nach durch und merk dir die laufende Strecke und die bisher beste.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "5 1 2 3 2 4 6 8 1"
+       ],
+       "expected": "Länge: 4\n2 4 6 8"
+      },
+      {
+       "input": [
+        "9 7 5"
+       ],
+       "expected": "Länge: 1\n9"
+      },
+      {
+       "input": [
+        "1 2 1 2"
+       ],
+       "expected": "Länge: 2\n1 2"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": []
+    }
+   ]
+  }
+ ]
+}

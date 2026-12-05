@@ -7,7 +7,7 @@ using Xunit.Abstractions;
 namespace PythonLab.Tests;
 
 /// <summary>
-/// Der Python-Kurs (Prototyp: Lektion 1). Regeln von Willi: 8 Übungen je Lektion, Startcode ohne Lösungszeile
+/// Der Python-Kurs (27 Lektionen in 5 Stufen). Regeln von Willi: 8 Übungen je Lektion, Startcode ohne Lösungszeile
 /// (nur „# Schreib hier deinen Code“), Musterlösung besteht die eigene Prüfung, Startcode nicht.
 /// </summary>
 public class LektionenTests
@@ -16,6 +16,8 @@ public class LektionenTests
     public LektionenTests(ITestOutputHelper log) => this.log = log;
 
     static readonly Kurs Kurs = KursLader.Laden();
+    /// <summary>Abgetippte Zeilen als Python-Text mit echten Zeichen (kein \u0027 o. Ä.), so wie ein Mensch sie tippen würde.</summary>
+    static readonly System.Text.Json.JsonSerializerOptions OhneEscape = new() { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     public static IEnumerable<object[]> AlleAufgaben() =>
         Kurs.Lektionen.SelectMany(l => l.Aufgaben.Select(a => new object[] { a.Id }));
@@ -25,15 +27,16 @@ public class LektionenTests
     [Fact]
     public void Kurs_ist_vollstaendig()
     {
-        Assert.NotEmpty(Kurs.Lektionen);
-        Assert.NotEmpty(Kurs.Stufen);
-        Assert.True(Kurs.Begriffe.Count >= 5);
+        Assert.Equal(27, Kurs.Lektionen.Count);
+        Assert.Equal(5, Kurs.Stufen.Count);
+        Assert.True(Kurs.Begriffe.Count >= 50);
+        Assert.All(Kurs.Stufen, s => Assert.Contains(Kurs.Lektionen, l => l.Stufe == s.Nummer));
         foreach (var l in Kurs.Lektionen)
         {
             Assert.False(string.IsNullOrWhiteSpace(l.Erklaerung), l.Id);
             Assert.False(string.IsNullOrWhiteSpace(l.Beispiel), l.Id);
             Assert.Equal(8, l.Aufgaben.Count);
-            Assert.True(l.Quiz.Count >= 2, l.Id + " Quiz");
+            Assert.True(l.Quiz.Count >= 3, l.Id + " Quiz");
             Assert.Contains(Kurs.Stufen, s => s.Nummer == l.Stufe);
             foreach (var q in l.Quiz) Assert.InRange(q.Richtig, 0, q.Antworten.Count - 1);
             foreach (var a in l.Aufgaben)
@@ -105,17 +108,65 @@ public class LektionenTests
         Assert.NotEqual(Ausgang.Kompilierfehler, r.Lauf?.Ausgang);   // der Startcode selbst ist gültiges Python
     }
 
-    /// <summary>Wer die erwartete Ausgabe nur abtippt, obwohl gerechnet werden soll, besteht nicht.</summary>
+    /// <summary>Wer die erwartete Ausgabe nur abtippt, obwohl gerechnet werden soll, besteht nicht. Bei mehreren Tests
+    /// (verschiedene Eingaben) reicht eine abgetippte Ausgabe ohnehin nicht; nur reine Ausgabe-Aufgaben ohne Anforderung
+    /// (genau ein Test) dürfen damit bestehen.</summary>
     [Theory]
     [MemberData(nameof(AlleAufgaben))]
     public async Task Abgetippte_Ausgabe_besteht_nur_ohne_Rechen_Anforderung(string id)
     {
         var a = Finde(id);
         var zeilen = AufgabenPruefer.Zeilen(a.Tests[^1].Erwartet);
-        string abgetippt = string.Join("\n", zeilen.Select(z => "print(" + System.Text.Json.JsonSerializer.Serialize(z) + ")")) + "\n";
+        string abgetippt = string.Join("\n", zeilen.Select(z => "print(" + System.Text.Json.JsonSerializer.Serialize(z, OhneEscape) + ")")) + "\n";
         var r = await AufgabenPruefer.PruefenAsync(a, abgetippt);
-        if (a.Anforderungen.Count > 0) Assert.False(r.Bestanden, id + ": reines Abtippen darf nicht reichen");
+        if (a.Anforderungen.Count > 0 || a.Tests.Count > 1) Assert.False(r.Bestanden, id + ": reines Abtippen darf nicht reichen");
         else Assert.True(r.Bestanden, id + ": " + r.Details);
+    }
+
+    /// <summary>Zu jeder Aufgabe stehen im JSON sinnvolle andere Lösungswege („alternatives“, die bestehen müssen)
+    /// und typische Fehler („wrong“, die durchfallen müssen). So bleibt die Prüfung tolerant, aber nicht zu tolerant.</summary>
+    [Theory]
+    [MemberData(nameof(AlleAufgaben))]
+    public async Task Alternativen_bestehen_und_Fehler_fallen_durch(string id)
+    {
+        var a = Finde(id);
+        var (alternativen, falsche) = KursRoh.Varianten(KursRoh.Lektionen(), id);
+        foreach (var code in alternativen)
+        {
+            var r = await AufgabenPruefer.PruefenAsync(a, code);
+            Assert.True(r.Bestanden, $"{id}: Alternative wird abgelehnt – {r.Titel} {r.Details}\n{code}\nAusgabe:\n{r.TatsaechlicheAusgabe}");
+        }
+        foreach (var code in falsche)
+        {
+            var r = await AufgabenPruefer.PruefenAsync(a, code);
+            Assert.False(r.Bestanden, $"{id}: falsche Lösung wird akzeptiert\n{code}");
+        }
+    }
+
+    /// <summary>Keine fest abgetippte Ausgabe eines Tests darf alle anderen Tests bestehen (z. B. „ungültig“ endet auf
+    /// „gültig“, oder eine lange Ausgabe enthält die kürzeren). Gilt für Lektionen und freie Aufgaben.</summary>
+    [Fact]
+    public void Tests_einer_Aufgabe_sind_unterscheidbar()
+    {
+        var fehler = new List<string>();
+        foreach (var a in Kurs.Lektionen.SelectMany(l => l.Aufgaben).Concat(FreieAufgabenLader.Laden().Alle))
+        {
+            if (a.Tests.Select(t => t.Erwartet.Trim()).Distinct().Count() < 2) continue;
+            bool lenient = a.Vergleich == "lenient";
+            bool gk = AufgabenPruefer.GrossKleinWichtig(a), sz = AufgabenPruefer.SatzzeichenWichtig(a);
+            foreach (var kandidat in a.Tests)
+                if (a.Tests.All(t => AufgabenPruefer.Vergleichen(t.Erwartet, kandidat.Erwartet, lenient, gk, sz).Gleich))
+                    fehler.Add($"{a.Id}: die Ausgabe zu Eingabe «{string.Join(" | ", kandidat.Eingabe)}» besteht alle Tests");
+        }
+        Assert.True(fehler.Count == 0, string.Join(Environment.NewLine, fehler));
+    }
+
+    [Fact]
+    public void Viele_Aufgaben_haben_Alternativen()
+    {
+        var roh = KursRoh.Lektionen();
+        foreach (var l in Kurs.Lektionen)
+            Assert.True(l.Aufgaben.Sum(a => KursRoh.Varianten(roh, a.Id).Alternativen.Count) >= 2, l.Id + ": zu wenige Alternativen");
     }
 
     [Fact]

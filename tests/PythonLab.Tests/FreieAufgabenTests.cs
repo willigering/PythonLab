@@ -6,11 +6,13 @@ using Xunit;
 namespace PythonLab.Tests;
 
 /// <summary>
-/// Reiter „Freie Aufgaben“: Status-Logik (Start, Überspringen, Speichern) – unabhängig vom Inhalt des Katalogs.
+/// Reiter „Freie Aufgaben“: Inhalt des Katalogs (Leicht, Mittel, Schwer) und Status-Logik (Start, Überspringen, Speichern).
 /// </summary>
 public class FreieAufgabenTests
 {
     static readonly FreieAufgabenKatalog Katalog = FreieAufgabenLader.Laden();
+    /// <summary>Abgetippte Zeilen als Python-Text mit echten Zeichen (kein \u0027 o. Ä.), so wie ein Mensch sie tippen würde.</summary>
+    static readonly System.Text.Json.JsonSerializerOptions OhneEscape = new() { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     static string RohJson()
     {
@@ -19,16 +21,56 @@ public class FreieAufgabenTests
         return r.ReadToEnd();
     }
 
-    /// <summary>Im Prototyp ist der Katalog noch leer (die freien Python-Aufgaben kommen mit dem vollen Kurs).
-    /// Laden darf trotzdem nicht scheitern.</summary>
+    public static IEnumerable<object[]> AlleFreien() => Katalog.Alle.Select(a => new object[] { a.Id });
+    static Aufgabe Finde(string id) => Katalog.Alle.Single(a => a.Id == id);
+
     [Fact]
-    public void Leerer_Katalog_laedt()
+    public void Katalog_hat_drei_Stufen_mit_vielen_Aufgaben()
     {
-        Assert.NotNull(Katalog);
-        Assert.All(Katalog.Alle, a => Assert.False(string.IsNullOrWhiteSpace(a.Loesung)));
         using var _ = JsonDocument.Parse(RohJson());
+        Assert.Equal(new[] { "leicht", "mittel", "schwer" }, Katalog.Stufen.Select(s => s.Id));
+        var praefix = new Dictionary<string, string> { ["leicht"] = "fl", ["mittel"] = "fm", ["schwer"] = "fs" };
+        foreach (var s in Katalog.Stufen)
+        {
+            Assert.True(s.Aufgaben.Count >= 12, s.Id + ": mindestens so viele wie in SharpLab");
+            Assert.False(string.IsNullOrWhiteSpace(s.Beschreibung));
+            foreach (var a in s.Aufgaben)
+            {
+                Assert.StartsWith(praefix[s.Id], a.Id);
+                Assert.False(string.IsNullOrWhiteSpace(a.Thema), a.Id + " Thema");
+                Assert.False(string.IsNullOrWhiteSpace(a.Tipp), a.Id + " Tipp");
+                Assert.NotEmpty(a.Tests);
+            }
+        }
+        Assert.Equal(Katalog.Alle.Count(), Katalog.Alle.Select(a => a.Id).Distinct().Count());
+        var lektionsIds = KursLader.Laden().Lektionen.SelectMany(l => l.Aufgaben).Select(a => a.Id).ToHashSet();
+        Assert.DoesNotContain(Katalog.Alle, a => lektionsIds.Contains(a.Id));
     }
 
+    [Theory]
+    [MemberData(nameof(AlleFreien))]
+    public async Task Freie_Aufgabe_ist_sauber(string id)
+    {
+        var a = Finde(id);
+        Assert.Equal("# Schreib hier deinen Code", a.Startcode.Trim());
+        var r = await AufgabenPruefer.PruefenAsync(a, a.Loesung);
+        Assert.True(r.Bestanden, $"{id}: {r.Titel} – {r.Details}\n{r.TatsaechlicheAusgabe}");
+        Assert.DoesNotContain("Hinweis zum Code", r.Details);
+        Assert.False((await AufgabenPruefer.PruefenAsync(a, a.Startcode)).Bestanden, id + ": Startcode darf nicht bestehen");
+        if (a.Tests.Count > 1 || a.Anforderungen.Count > 0)
+        {
+            var abgetippt = string.Join("\n", AufgabenPruefer.Zeilen(a.Tests[^1].Erwartet).Select(z => "print(" + JsonSerializer.Serialize(z, OhneEscape) + ")")) + "\n";
+            Assert.False((await AufgabenPruefer.PruefenAsync(a, abgetippt)).Bestanden, id + ": reines Abtippen darf nicht reichen");
+        }
+        var (alternativen, falsche) = KursRoh.Varianten(KursRoh.Freie(), id);
+        foreach (var code in alternativen)
+        {
+            var ra = await AufgabenPruefer.PruefenAsync(a, code);
+            Assert.True(ra.Bestanden, $"{id}: Alternative wird abgelehnt – {ra.Titel} {ra.Details}\n{code}");
+        }
+        foreach (var code in falsche)
+            Assert.False((await AufgabenPruefer.PruefenAsync(a, code)).Bestanden, $"{id}: falsche Lösung wird akzeptiert\n{code}");
+    }
 
     static FreieStufe TestStufe(int n) => new() { Id = "t", Titel = "Test", Aufgaben = Enumerable.Range(1, n).Select(i => new Aufgabe { Id = "a" + i }).ToList() };
 
