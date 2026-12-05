@@ -1,5 +1,5 @@
 PythonLab - Der interaktive Python-Trainer
-Version 0.1.0 (Prototyp) · Entwickelt von Willi Gering · Gering Digital
+Version 0.2.0 · Entwickelt von Willi Gering · Gering Digital
 
 1. Diesen Ordner entpacken (nicht direkt aus der ZIP starten).
    Der Unterordner "python" gehört dazu - er enthält das mitgelieferte Python.
@@ -13,7 +13,7 @@ Fortschritt: %AppData%\PythonLab\fortschritt.json (getrennt von SharpLab).
 Mehrere Rechner: Einstellungen > Lernstand > "Ordner wählen…" oder "OneDrive verwenden".
 Der Lernstand liegt dann in <Ordner>\PythonLab\fortschritt.json; Einstellungen bleiben lokal.
 
-Feedback: Knopf "Feedback" unten in der linken Leiste (geht an Gering Digital).
+Feedback: Knopf "Feedback" in der linken Leiste, hervorgehoben zwischen Einstellungen und Python (geht an Gering Digital).
 
 © 2026 Willi Gering, Gering Digital
 PythonLab steht unter der MIT-Lizenz (siehe LICENSE).

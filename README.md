@@ -1,12 +1,15 @@
 # PythonLab – Der interaktive Python-Trainer
 
-**Prototyp (Phase 1)** – eigenständiger Ableger von [SharpLab](https://github.com/willigering/SharpLab) für Python.
+Eigenständiger Ableger von [SharpLab](https://github.com/willigering/SharpLab) für Python.
 Windows-App (WPF, .NET 10) mit **mitgeliefertem Python** – auf dem Rechner muss nichts installiert sein.
+
+**Version 0.2.0** bringt den kompletten Kurs: 27 Lektionen in 5 Stufen, 216 Übungen, 81 Quizfragen, 75 Begriffe und 75 freie Aufgaben.
 
 ## Funktionen
 
-- **Lernpfad** mit Theorie-Seite, Knopf „Zu den Übungen“ und 8 Übungen pro Lektion
-  („Nächste Lektion“ ab 5 gelösten, grün bei 8). Lektion 1: Ausgabe mit `print`.
+- **Lernpfad** mit 27 Lektionen in 5 Stufen (Grundlagen, Kontrollstrukturen, Daten & Funktionen, Klassen & Objekte, Projekte):
+  Theorie-Seite, Quiz, Knopf „Zu den Übungen“ und 8 Übungen pro Lektion
+  („Nächste Lektion“ ab 5 gelösten, grün bei 8). Zusätzlich 75 freie Aufgaben in drei Schwierigkeitsgraden.
 - **Editor** (AvalonEdit) mit Python-Syntaxfarben, automatischer Einrückung nach `:`,
   **Autovervollständigung über Jedi** (alphabetisch, gefiltert, beste Übereinstimmung vorausgewählt,
   eigene Variablen, Tab übernimmt; abschaltbar) und Codeausschnitten (Kürzel + Tab Tab: `pr`, `for`, `if`, `def`, `while` …).

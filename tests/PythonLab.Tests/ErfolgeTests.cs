@@ -211,4 +211,26 @@ public class ErfolgeTests
         var leerQuiz = Stand(f => f.QuizPunkte["l02"] = 0);
         Assert.DoesNotContain("quiz", Erreicht(leerQuiz, kurs));
     }
+    /// <summary>Texte der Stufen-Erfolge müssen zu den fünf Stufen des eingebauten Kurses passen
+    /// (nicht mehr z. B. „Stufe 3 (Methoden)“, wenn die Stufe „Daten &amp; Funktionen“ heißt).</summary>
+    [Fact]
+    public void Stufen_Erfolge_nennen_die_echten_Stufen_des_eingebauten_Kurses()
+    {
+        var kurs = KursLader.Laden();
+        Assert.Equal(5, kurs.Stufen.Count);
+        Assert.Equal(27, kurs.Lektionen.Count);
+        var erwartet = new[] { "Grundlagen", "Kontrollstrukturen", "Daten & Funktionen", "Klassen & Objekte", "Projekte" };
+        Assert.Equal(erwartet, kurs.Stufen.OrderBy(s => s.Nummer).Select(s => s.Titel).ToArray());
+        foreach (var stufe in kurs.Stufen)
+        {
+            var erfolg = Erfolge.Alle.Single(e => e.Id == "stufe" + stufe.Nummer);
+            string text = erfolg.Titel + " " + erfolg.Beschreibung;
+            Assert.Contains(stufe.Titel, text);
+            Assert.Contains($"Stufe {stufe.Nummer}", erfolg.Beschreibung);
+        }
+        string alle = string.Join(" | ", Erfolge.Alle.Select(e => e.Titel + " — " + e.Beschreibung));
+        Assert.DoesNotContain("Methodiker", alle);
+        Assert.DoesNotContain("(Methoden)", alle);
+    }
 }
+

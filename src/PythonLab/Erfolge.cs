@@ -34,11 +34,11 @@ public static class Erfolge
         new("halb", "Halbzeit", "Die Hälfte aller Aufgaben gelöst.", "\uE9D2", (f, k) => { int n = AlleAufgaben(k); return n > 0 && GeloesteImKurs(f, k) * 2 >= n; }),
         new("spiel", "Spielkind", "5 Programme auf der Spielwiese ausgeführt.", "\uE7FC", (f, k) => f.SpielwieseLaeufe >= 5),
         new("hundert", "Dauerläufer", "100 Programme ausgeführt.", "\uE945", (f, k) => f.Ausfuehrungen >= 100),
-        new("stufe1", "Grundlagen gemeistert", "Stufe 1 komplett abgeschlossen.", "\uE8F1", (f, k) => StufeFertig(f, k, 1)),
+        new("stufe1", "Grundlagen gemeistert", "Stufe 1 (Grundlagen) abgeschlossen.", "\uE8F1", (f, k) => StufeFertig(f, k, 1)),
         new("stufe2", "Herr der Schleifen", "Stufe 2 (Kontrollstrukturen) abgeschlossen.", "\uE8EE", (f, k) => StufeFertig(f, k, 2)),
-        new("stufe3", "Methodiker", "Stufe 3 (Methoden) abgeschlossen.", "\uE943", (f, k) => StufeFertig(f, k, 3)),
+        new("stufe3", "Datenmeister", "Stufe 3 (Daten & Funktionen) abgeschlossen.", "\uE943", (f, k) => StufeFertig(f, k, 3)),
         new("stufe4", "Objekt-Architekt", "Stufe 4 (Klassen & Objekte) abgeschlossen.", "\uE8B7", (f, k) => StufeFertig(f, k, 4)),
-        new("stufe5", "Projekt-Profi", "Alle Projekte abgeschlossen.", "\uE7C1", (f, k) => StufeFertig(f, k, 5)),
+        new("stufe5", "Projekt-Profi", "Stufe 5 (Projekte) abgeschlossen.", "\uE7C1", (f, k) => StufeFertig(f, k, 5)),
         new("alles", "Python-Profi", "Wirklich alle Aufgaben gelöst. Wahnsinn!", "\uE734", (f, k) => { int n = AlleAufgaben(k); return n > 0 && GeloesteImKurs(f, k) >= n; }),
     };
 

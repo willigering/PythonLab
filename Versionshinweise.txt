@@ -1,3 +1,5 @@
-PythonLab 0.1.1
+PythonLab 0.2.0
 
-- Erfolge werden nicht mehr fälschlich freigeschaltet. Stufen ohne Lektionen gelten nicht als abgeschlossen; bereits falsch angezeigte Erfolge verschwinden beim nächsten Start von selbst.
+- Kompletter Python-Kurs: 27 Lektionen in 5 Stufen, 216 Übungen, 81 Quizfragen, 75 Begriffe und 75 freie Aufgaben (Leicht, Mittel, Schwer).
+- Neues Seitenmenü: Lernen und Arbeiten oben, Feedback hervorgehoben in der Mitte, Nachschlagen und Darstellung unten.
+- Erfolge angepasst: die Stufen-Abzeichen nennen jetzt die echten Stufennamen (Stufe 3 heißt „Daten & Funktionen“, nicht mehr „Methoden“).
