@@ -24,3 +24,26 @@ jobs:
           echo "PYTHONLAB_PYTHON=/tmp/py/bin/python" >> "$GITHUB_ENV"
       - name: Tests ausführen
         run: dotnet test tests/PythonLab.Tests/PythonLab.Tests.csproj -c Release
+
+  windows-grafik:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python-Projektumgebung einrichten
+        shell: pwsh
+        run: |
+          python -m venv "${{ runner.temp }}\pythonlab-venv"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $python = "${{ runner.temp }}\pythonlab-venv\Scripts\python.exe"
+          & $python -m pip install pygame==2.6.1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "PYTHONLAB_PYTHON=$python" >> $env:GITHUB_ENV
+          "PYTHONLAB_GRAFIKTEST=1" >> $env:GITHUB_ENV
+      - name: Native Laufzeit und Grafik prüfen
+        run: dotnet test tests/PythonLab.Tests/PythonLab.Tests.csproj -c Release --filter FullyQualifiedName~NativePythonTests
