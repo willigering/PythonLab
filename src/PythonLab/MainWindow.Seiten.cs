@@ -288,7 +288,7 @@ print("Hallo! Was möchtest du heute programmieren?")
                      ("Programmart", "Konsolenprogramm · Ein- und Ausgabe mit input() und print()"),
                      ("Zahlenformat", "Python rechnet und schreibt mit Punkt: 3.5"),
                      ("Zeitlimit", $"{fortschritt.Zeitlimit} Sekunden (Wartezeit auf Eingaben zählt nicht) – änderbar in den Einstellungen"),
-                     ("Module", "Die mitgelieferte Lernlaufzeit enthält die Standardbibliothek. In der Spielwiese kannst du für das externe Terminal ein eigenes Python mit installierten Paketen wählen."),
+                     ("Module", "Die mitgelieferte Laufzeit enthält die Standardbibliothek und Pygame. Für Pygame-Spiele aktiviere in der Spielwiese das externe Terminal und drücke F5. Du kannst dort auch eine eigene Python-Laufzeit auswählen."),
                  })
         {
             var g = new Grid { Margin = new Thickness(0, 0, 0, 8) };

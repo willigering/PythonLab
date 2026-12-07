@@ -33,6 +33,12 @@ Windows-App (WPF, .NET 10) mit **mitgeliefertem Python** – auf dem Rechner mus
 
 Die Server-Seite der KI-Hilfe und des Feedbacks liegt im Repo der Website (`sharplab/ki.php`, `sharplab/feedback.php` in `willigering/gering-digital`); PythonLab meldet sich dort mit `language:"python"` / `app:"PythonLab"`.
 
+## Pygame in der Spielwiese
+
+Pygame ist in der mitgelieferten Windows-Laufzeit enthalten. Füge dein Spiel in die
+**Spielwiese** ein, aktiviere **Externes Terminal** und drücke **F5**. Das Spiel öffnet
+ein eigenes Fenster. In diesem Modus gilt das kurze Zeitlimit der Lernkonsole nicht.
+
 ## Eigene Python-Laufzeit in der Spielwiese
 
 Wähle unter **Python für Spielwiese …** die `python.exe` einer vollständigen Installation

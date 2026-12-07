@@ -8,7 +8,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(mkdir -p "${1:-$ROOT/release}" && cd "${1:-$ROOT/release}" && pwd)"
 VERSION="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$ROOT/src/PythonLab/PythonLab.csproj")"
 PUB="$OUT/publish"; rm -rf "$PUB"
-[ -f "$ROOT/python-laufzeit/python.exe" ] || bash "$ROOT/werkzeuge/python-einbetten.sh" "$ROOT/downloads"
+bash "$ROOT/werkzeuge/python-einbetten.sh" "$ROOT/downloads"
 dotnet publish "$ROOT/src/PythonLab/PythonLab.csproj" -c Release -r win-x64 --self-contained true \
   -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:EnableWindowsTargeting=true -o "$PUB"
 rm -f "$PUB"/*.pdb

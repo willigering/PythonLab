@@ -25,7 +25,16 @@ jobs:
       - name: Tests ausführen
         run: dotnet test tests/PythonLab.Tests/PythonLab.Tests.csproj -c Release
 
+      - name: Eingebettetes Windows-Python bauen
+        run: bash werkzeuge/python-einbetten.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pythonlab-eingebettetes-python
+          path: python-laufzeit/
+          if-no-files-found: error
+
   windows-grafik:
+    needs: pruefen
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -47,3 +56,14 @@ jobs:
           "PYTHONLAB_GRAFIKTEST=1" >> $env:GITHUB_ENV
       - name: Native Laufzeit und Grafik prüfen
         run: dotnet test tests/PythonLab.Tests/PythonLab.Tests.csproj -c Release --filter FullyQualifiedName~NativePythonTests
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: pythonlab-eingebettetes-python
+          path: python-laufzeit
+      - name: Mitgeliefertes Pygame ohne pip-Installation prüfen
+        shell: pwsh
+        run: |
+          $env:PYTHONLAB_PYTHON = Join-Path $env:GITHUB_WORKSPACE 'python-laufzeit\python.exe'
+          $env:PYTHONLAB_EINGEBETTET_TESTEN = '1'
+          dotnet test tests/PythonLab.Tests/PythonLab.Tests.csproj -c Release --no-restore --filter FullyQualifiedName~Windows_CPython_oeffnet_Pygame_Fenster

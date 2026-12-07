@@ -16,9 +16,10 @@ public class NativePythonTests
     }
 
     [Fact]
-    public async Task Windows_CPython_oeffnet_Tkinter_und_Pygame_Fenster()
+    public async Task Windows_CPython_oeffnet_Tkinter_Fenster()
     {
         if (Environment.GetEnvironmentVariable("PYTHONLAB_GRAFIKTEST") != "1") return;
+        if (Environment.GetEnvironmentVariable("PYTHONLAB_EINGEBETTET_TESTEN") == "1") return;
         Assert.True(OperatingSystem.IsWindows());
 
         await PruefeSkriptAsync("""
@@ -35,6 +36,13 @@ public class NativePythonTests
 
             print("Tkinter läuft")
             """, "Tkinter läuft");
+    }
+
+    [Fact]
+    public async Task Windows_CPython_oeffnet_Pygame_Fenster()
+    {
+        if (Environment.GetEnvironmentVariable("PYTHONLAB_GRAFIKTEST") != "1") return;
+        Assert.True(OperatingSystem.IsWindows());
 
         await PruefeSkriptAsync("""
             import os
@@ -70,12 +78,17 @@ public class NativePythonTests
             if (hilfsmodul != null)
                 await File.WriteAllTextAsync(Path.Combine(ordner.FullName, "hilfsmodul.py"), hilfsmodul);
             await File.WriteAllTextAsync(skript, code);
-            var si = PythonUmgebung.NativesTerminalStartInfo(PythonUmgebung.PythonPfad()!, skript);
+            bool eingebettet = Environment.GetEnvironmentVariable("PYTHONLAB_EINGEBETTET_TESTEN") == "1";
+            var si = eingebettet
+                ? PythonUmgebung.TerminalStartInfo(skript)
+                : PythonUmgebung.NativesTerminalStartInfo(PythonUmgebung.PythonPfad()!, skript);
+            si.RedirectStandardInput = true;
             si.RedirectStandardOutput = true;
             si.RedirectStandardError = true;
             si.StandardOutputEncoding = System.Text.Encoding.UTF8;
             si.StandardErrorEncoding = System.Text.Encoding.UTF8;
             using var prozess = Process.Start(si)!;
+            prozess.StandardInput.Close();
             using var zeitlimit = new CancellationTokenSource(TimeSpan.FromSeconds(15));
             try
             {
@@ -83,7 +96,9 @@ public class NativePythonTests
                 var fehler = prozess.StandardError.ReadToEndAsync(zeitlimit.Token);
                 await prozess.WaitForExitAsync(zeitlimit.Token);
                 Assert.True(prozess.ExitCode == 0, await fehler);
-                Assert.Equal(erwartet, (await ausgabe).Trim());
+                string text = (await ausgabe).Trim();
+                if (eingebettet) Assert.Contains(erwartet, text);
+                else Assert.Equal(erwartet, text);
             }
             finally
             {
