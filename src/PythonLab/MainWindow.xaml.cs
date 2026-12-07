@@ -418,7 +418,7 @@ public partial class MainWindow : Window
         double b = LaufLeiste.ActualWidth;
         if (b <= 0) return;
         // Stufe 0 = alles, 1 = ohne „F5“ und Stopp nur als Symbol, 2 = zusätzlich Prüfen als Symbol und kurzer Text
-        for (int stufe = 0; stufe <= 2; stufe++)
+        for (int stufe = 0; stufe <= 3; stufe++)
         {
             AusfuehrenF5.Visibility = stufe >= 1 ? Visibility.Collapsed : Visibility.Visible;
             StoppText.Visibility = stufe >= 1 ? Visibility.Collapsed : Visibility.Visible;
@@ -481,6 +481,7 @@ public partial class MainWindow : Window
             EditorKontext.Visibility = stufe >= 1 ? Visibility.Collapsed : Visibility.Visible;
             var v = stufe >= 2 ? Visibility.Collapsed : Visibility.Visible;
             KnopfKleiner.Visibility = v; KnopfGroesser.Visibility = v; KnopfOeffnen.Visibility = v;
+            KnopfRueck.Visibility = KnopfWieder.Visibility = stufe >= 3 ? Visibility.Collapsed : Visibility.Visible;
             if (Bedarf(EditorKopf) + 8 <= b) break;
         }
     }
