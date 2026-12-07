@@ -52,6 +52,7 @@ public partial class MainWindow
     {
         int nr = LaufStart();
         TabAusgabe.IsChecked = true;
+        aufteilung?.ZeigeAusgabe();
         Status("Starte Python im externen Terminal …", "TextMittel");
         var token = laufCts.Token;
         string ordner = null;

@@ -315,7 +315,7 @@ Teste dein Programm mit Grenzwerten: Was passiert bei genau 92 Punkten? Bei 91? 
     "Kopier dir funktionierende Teile aus der vorigen Aufgabe – das machen Profis genauso.",
     [
         Q("Welche Note gibt es mit dem Schlüssel für genau 81 Punkte?", ["1", "2", "3", "4"], 1, "Ab 81 Punkten gibt es eine 2."),
-        Q("Welche Datenstruktur passt am besten zu „Name → Punkte“?", ["Liste", "Tupel", "Dictionary", "Menge"], 2, "Ein Dictionary ordnet jedem Namen seinen Wert zu."),
+        Q("Welche Datenstruktur passt am besten zu Namen mit zugehörigen Punkten?", ["Liste", "Tupel", "Dictionary", "Menge"], 2, "Ein Dictionary ordnet jedem Namen seinen Wert zu."),
         Q("Wo verstecken sich die meisten Fehler bei Notengrenzen?", ["In der Mitte der Bereiche", "Genau an den Grenzwerten", "Bei Kommentaren", "Nirgends"], 1, "Ob >= oder > richtig ist, merkt man nur, wenn man genau den Grenzwert testet."),
     ],
     [
@@ -441,7 +441,7 @@ Wird das Programm größer, gib jedem Menüpunkt eine eigene Funktion: `anzeigen
 
 ## Die Daten
 - Erst eine **Liste** mit Artikeln.
-- Später ein **Dictionary** Artikel → Menge, damit „Milch“ zweimal hinzufügen „Milch: 2“ ergibt.
+- Später ein **Dictionary** aus Artikel und Menge, damit „Milch“ zweimal hinzufügen „Milch: 2“ ergibt.
 
 ## Freundlich zu Menschen
 - Leere Liste? Sag es, statt nichts anzuzeigen.
@@ -456,7 +456,7 @@ Wenn dieses Programm läuft, hast du die Grundlagen von Python wirklich drauf: V
     [
         Q("Warum vergleicht man die Menüwahl mit \"1\" statt mit 1?", ["Weil input Text liefert", "Weil 1 verboten ist", "Aus Gewohnheit", "Weil es schneller ist"], 0, "input liefert Text. \"1\" == 1 wäre False."),
         Q("Wie verlässt man die Menü-Schleife while True?", ["Gar nicht", "Mit break", "Mit return in jedem Fall", "Mit else"], 1, "break beendet die Schleife."),
-        Q("Welche Datenstruktur passt zu „Artikel → Menge“?", ["Liste", "Dictionary", "Tupel", "String"], 1, "Ein Dictionary ordnet jedem Artikel seine Menge zu."),
+        Q("Welche Datenstruktur passt zu Artikeln mit zugehöriger Menge?", ["Liste", "Dictionary", "Tupel", "String"], 1, "Ein Dictionary ordnet jedem Artikel seine Menge zu."),
     ],
     [
         A("Eine Wahl", "Das Programm liest eine Menüwahl ein und bestätigt sie: 1 „Anzeigen gewählt“, 2 „Hinzufügen gewählt“, 3 „Entfernen gewählt“, 4 „Programm beendet“, alles andere „Ungültige Wahl“.",
