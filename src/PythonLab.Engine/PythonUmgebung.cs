@@ -133,6 +133,22 @@ public static class PythonUmgebung
         return si;
     }
 
+    public static ProcessStartInfo NativesTerminalStartInfo(string python, string codeDatei)
+    {
+        if (!Path.IsPathFullyQualified(python) || !File.Exists(python))
+            throw new FileNotFoundException("Das ausgewählte Python wurde nicht gefunden. Wähle die Laufzeit erneut aus.", python);
+
+        var si = new ProcessStartInfo(python)
+        {
+            UseShellExecute = false,
+            WorkingDirectory = ArbeitsOrdner(),
+        };
+        UmgebungSetzen(si);
+        foreach (string argument in new[] { "-u", "-X", "utf8", codeDatei })
+            si.ArgumentList.Add(argument);
+        return si;
+    }
+
     static string? version;
 
     /// <summary>Version des mitgelieferten Pythons, z. B. „3.13.17“ (für Log und Info-Seite).</summary>

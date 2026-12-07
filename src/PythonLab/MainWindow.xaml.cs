@@ -58,6 +58,7 @@ public partial class MainWindow : Window
         PruefenKnopf.IsVisibleChanged += (_, _) => LaufLeisteAnpassen();
         fortschritt = Fortschritt.Laden();
         TerminalAuswahl.IsChecked = fortschritt.ExternesTerminal;
+        AktualisiereNativePythonAnzeige();
         SpeicherortHinweiseEinrichten();
         matrixSpeichern = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
         matrixSpeichern.Tick += (_, _) => { matrixSpeichern.Stop(); fortschritt.Speichern(); };
