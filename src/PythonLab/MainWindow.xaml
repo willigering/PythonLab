@@ -301,6 +301,10 @@
                                     <CheckBox x:Name="TerminalAuswahl" Content="Externes Terminal" Click="TerminalAuswahl_Click"
                                               VerticalAlignment="Center" FontSize="11.5" Margin="6,0,0,0"
                                               ToolTip="F5 startet das Programm in einem eigenen Fenster. Eingaben erfolgen direkt dort." />
+                                    <Button x:Name="NativePythonKnopf" Content="Python für Spielwiese …"
+                                            Style="{StaticResource RandKnopf}" Click="NativePythonAuswahl_Click"
+                                            FontSize="11.5" Padding="8,4" Margin="6,0,0,0"
+                                            ToolTip="Python-Laufzeit für das externe Terminal der Spielwiese wählen." />
                                 </WrapPanel>
                             </Grid>
 

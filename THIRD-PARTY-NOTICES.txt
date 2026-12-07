@@ -17,6 +17,10 @@ under its own license. The complete license texts are reproduced in this file.
   (mit den darin genannten Komponenten wie OpenSSL, libffi, SQLite, zlib …)
 - Jedi 0.20.1 (Autovervollständigung) – MIT
 - parso 0.8.7 (Parser für Jedi) – MIT (teilweise PSF)
+- Pygame 2.6.1 – LGPL-2.1, unverändertes Windows-Wheel mit dynamisch geladenen Bibliotheken.
+  Quellarchiv und Lizenzhinweise der mitgelieferten Bibliotheken befinden sich in
+  python/lizenzen/pygame. Quelle: https://pypi.org/project/pygame/2.6.1/
+  LGPL 2.1: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
 - JetBrains Mono NL 2.304 (JetBrains Mono) – SIL Open Font License 1.1
 
 ==============================================================================

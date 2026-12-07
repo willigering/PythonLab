@@ -1,3 +1,7 @@
+PythonLab 0.2.1
+
+- F5 in der Spielwiese kann installierte Python-Laufzeiten und virtuelle Umgebungen im externen Terminal verwenden. Tkinter und Pygame sind mit einer passenden Python-Umgebung nutzbar. Lernaufgaben nutzen weiterhin die bisherige Ausführung.
+
 PythonLab 0.2.0
 
 - Kompletter Python-Kurs: 27 Lektionen in 5 Stufen, 216 Übungen, 81 Quizfragen, 75 Begriffe und 75 freie Aufgaben (Leicht, Mittel, Schwer).
