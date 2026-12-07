@@ -56,7 +56,7 @@ print(zaehler)      # {'ja': 2, 'nein': 1}
     [
         A("Hauptstädte", "Das Programm kennt die Hauptstädte von Deutschland (Berlin), Frankreich (Paris), Italien (Rom) und Spanien (Madrid). Es liest ein Land ein und nennt die Hauptstadt. Kennt es das Land nicht, sagt es das.",
           'staedte = {"Deutschland": "Berlin", "Frankreich": "Paris", "Italien": "Rom", "Spanien": "Madrid"}\nland = input("Land: ")\nif land in staedte:\n    print(f"Die Hauptstadt von {land} ist {staedte[land]}.")\nelse:\n    print("Das Land kenne ich nicht.")\n',
-          "Leg die Paare Land → Stadt zusammen ab und schlag dann nach.", ein=[["Italien"], ["Deutschland"], ["Peru"]], req=[DICT]),
+          "Leg die Paare aus Land und Stadt zusammen ab und schlag dann nach.", ein=[["Italien"], ["Deutschland"], ["Peru"]], req=[DICT]),
         A("Telefonbuch", "Im Telefonbuch stehen Anna mit 0151 1234, Ben mit 0160 5678 und Clara mit 0170 9012. Gib alle Einträge aus:",
           'telefon = {"Anna": "0151 1234", "Ben": "0160 5678", "Clara": "0170 9012"}\nfor name, nummer in telefon.items():\n    print(f"{name}: {nummer}")\n', "Leg die Paare zusammen ab und geh sie alle durch.", req=[DICT]),
         A("Lagerbestand", "Im Lager liegen 10 Äpfel und 4 Birnen. Dann werden 3 Äpfel verkauft und 7 Kiwis geliefert. Gib den neuen Bestand aus:",
@@ -82,7 +82,7 @@ print(zaehler)      # {'ja': 2, 'nein': 1}
           "Jede Zeile zerlegen in Name und Zahl, dann zum bisherigen Stand addieren.", ein=[["Anna 5", "Ben 3", "Anna 2", "ende"], ["Tom 10", "ende"]]),
     ]))
 GLOSSARY += [
-    begriff("Dictionary", "Sammlung von Paaren Schlüssel → Wert in geschweiften Klammern.", '{"Anna": 31}'),
+    begriff("Dictionary", "Sammlung von Paaren aus Schlüssel und Wert in geschweiften Klammern.", '{"Anna": 31}'),
     begriff("KeyError", "Fehler, wenn ein Schlüssel im Dictionary nicht existiert.", 'd["fehlt"]'),
     begriff("get", "Dictionary-Methode: liefert den Wert oder einen Ersatzwert, wenn der Schlüssel fehlt.", 'd.get("x", 0)'),
 ]
@@ -414,7 +414,7 @@ Eine Funktion darf andere Funktionen benutzen – und sogar sich selbst (das nen
           'x = 5\n\ndef innen():\n    x = 50\n    print("Innen:", x)\n\nprint("Außen vorher:", x)\ninnen()\nprint("Außen nachher:", x)\n',
           "Eine Zuweisung in einer Funktion erzeugt eine eigene, lokale Variable.", req=[DEF], anzeige="Außen vorher: 5\nInnen: 50\nAußen nachher: 5"),
         A("Steuer-Konstante", "Der Steuersatz beträgt 19 Prozent und steht nur an einer einzigen Stelle im Programm. Gib für die Nettopreise 10, 25.5 und 99.99 jeweils Netto und Brutto mit zwei Nachkommastellen aus:",
-          'MWST = 0.19\n\ndef brutto(netto):\n    return netto * (1 + MWST)\n\nfor netto in [10, 25.5, 99.99]:\n    print(f"{netto:.2f} → {brutto(netto):.2f}")\n',
+          'MWST = 0.19\n\ndef brutto(netto):\n    return netto * (1 + MWST)\n\nfor netto in [10, 25.5, 99.99]:\n    print(f"Netto {netto:.2f}, brutto {brutto(netto):.2f}")\n',
           "Leg den Steuersatz einmal außerhalb ab – die Funktion darf ihn lesen.", req=[DEF, R(r"(?s)\A(?!.*19.*19)", "Der Steuersatz soll nur an einer einzigen Stelle stehen.")],
           ),
         A("Bonuspunkte", "Ein Spiel beginnt mit 0 Punkten. Nacheinander gibt es 5, 10, -3 und 8 Bonuspunkte. Gib nach jedem Bonus den neuen Stand aus. Ein eigener Baustein berechnet den neuen Stand und liefert ihn zurück:",

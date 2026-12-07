@@ -1,3 +1,11 @@
+PythonLab 0.3.0
+
+- Alle Lektionen sind neu und ausführlich erklärt: Lernziel, Problem, lauffähige Beispiele mit echter Ausgabe, Tabellen zum Ablauf, typische Fehler und Verständnisfragen.
+- Neue Lektion „Typen umwandeln & Eingaben absichern“ mit acht Aufgaben, direkt nach den Schleifen. Dein Lernstand bleibt erhalten.
+- Menü, Kursliste, Aufgabe, Editor und Ausgabe lassen sich einzeln aus- und einblenden und in der Größe ziehen. Fokusansicht (F11), Zurücksetzen (Strg+0), Strg+1 bis Strg+5. Die Aufteilung bleibt gespeichert.
+- Eingaben und Ausgaben werden nicht mehr wie Quelltext dargestellt, Beispiele mit Pfeilschreibweise sind entfernt. Die echten Prüfdaten stehen unter jeder Aufgabe.
+- Pygame: Ausblick mit vollständigem kleinen Spiel in der letzten Lektion.
+
 PythonLab 0.2.2
 
 - Aufgaben zeigen vor dem Prüfen: „Deine Ausgabe sollte wie folgt aussehen:“ mit dem geforderten Ergebnis.

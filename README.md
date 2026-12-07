@@ -3,11 +3,11 @@
 Eigenständiger Ableger von [SharpLab](https://github.com/willigering/SharpLab) für Python.
 Windows-App (WPF, .NET 10) mit **mitgeliefertem Python** – auf dem Rechner muss nichts installiert sein.
 
-**Version 0.2.0** bringt den kompletten Kurs: 27 Lektionen in 5 Stufen, 216 Übungen, 81 Quizfragen, 75 Begriffe und 75 freie Aufgaben.
+**Version 0.2.0** bringt den kompletten Kurs: 28 Lektionen in 5 Stufen, 224 Übungen, 84 Quizfragen, 77 Begriffe und 75 freie Aufgaben.
 
 ## Funktionen
 
-- **Lernpfad** mit 27 Lektionen in 5 Stufen (Grundlagen, Kontrollstrukturen, Daten & Funktionen, Klassen & Objekte, Projekte):
+- **Lernpfad** mit 28 Lektionen in 5 Stufen (Grundlagen, Kontrollstrukturen, Daten & Funktionen, Klassen & Objekte, Projekte):
   Theorie-Seite, Quiz, Knopf „Zu den Übungen“ und 8 Übungen pro Lektion
   („Nächste Lektion“ ab 5 gelösten, grün bei 8). Zusätzlich 75 freie Aufgaben in drei Schwierigkeitsgraden.
 - **Editor** (AvalonEdit) mit Python-Syntaxfarben, automatischer Einrückung nach `:`,

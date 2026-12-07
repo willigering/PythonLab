@@ -73,7 +73,7 @@ GLOSSARY += [
     begriff("String", "Ein Text. Er steht in Anführungszeichen, entweder \" oder '.", '"Hallo, Welt!"'),
     begriff("Kommentar", "Notiz im Code hinter #. Python ignoriert sie.", "# Das ist ein Kommentar"),
     begriff("Konsole", "Das Textfenster, in dem die Ausgaben deines Programms erscheinen."),
-    begriff("Funktion", "Ein Befehl mit Namen, den man mit runden Klammern aufruft, z. B. print(...). Eigene Funktionen baust du ab Lektion 15.", "print()"),
+    begriff("Funktion", "Ein Befehl mit Namen, den man mit runden Klammern aufruft, z. B. print(...). Eigene Funktionen baust du in der Lektion „Eigene Funktionen“.", "print()"),
     begriff("Argument", "Ein Wert, den man einer Funktion in den Klammern mitgibt. Mehrere Argumente trennt ein Komma.", 'print("Alter:", 31)'),
 ]
 
