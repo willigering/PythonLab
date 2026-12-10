@@ -1,0 +1,23 @@
+name: Konsolentest
+on:
+  push:
+    branches: [chiquita-test]
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Alter Stand
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Copy-Item kitest/alt.txt kitest/Chat.cs
+          dotnet run --project kitest
+      - name: Neuer Stand
+        shell: pwsh
+        run: |
+          Copy-Item kitest/neu.txt kitest/Chat.cs -Force
+          dotnet run --project kitest
