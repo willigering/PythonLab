@@ -10,7 +10,7 @@
     <RootNamespace>PythonLab</RootNamespace>
     <AssemblyName>PythonLab</AssemblyName>
     <ApplicationIcon>Ressourcen\app.ico</ApplicationIcon>
-    <Version>0.3.1</Version>
+    <Version>0.3.2</Version>
     <Product>PythonLab – Der interaktive Python-Trainer</Product>
     <Title>PythonLab</Title>
     <Authors>Willi Gering</Authors>
