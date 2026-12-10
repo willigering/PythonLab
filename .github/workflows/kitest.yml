@@ -19,5 +19,6 @@ jobs:
       - name: Neuer Stand
         shell: pwsh
         run: |
+          Remove-Item -Recurse -Force kitest/bin, kitest/obj
           Copy-Item kitest/neu.txt kitest/Chat.cs -Force
           dotnet run --project kitest
