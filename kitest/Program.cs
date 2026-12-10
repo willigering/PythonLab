@@ -21,7 +21,7 @@ static class Program
     {
         new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         int fehler = 0;
-        foreach (var fall in new[] { "Beschriftung", "freie Fläche", "Ausgabefeld", "ohne Klick im Editor" })
+        foreach (var fall in new[] { "Beschriftung", "freie Fläche", "Ausgabefeld", "ohne Klick im Editor", "direkter Fokus" })
         {
             var editor = new TextBox();
             var text = new TextBlock { Text = "Bereit." };
@@ -40,6 +40,9 @@ static class Program
                 ziel.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = UIElement.PreviewMouseDownEvent });
                 Pumpen();
             }
+            if (fall == "direkter Fokus") { Keyboard.Focus(feld); Pumpen(); }
+            Console.WriteLine($"   {fall}: aktiv={fenster.IsActive} Fokus vor Tippen={(Keyboard.FocusedElement == editor ? "Editor" : Keyboard.FocusedElement?.GetType().Name)}");
+            int gesehen = 0; fenster.PreviewKeyDown += (_, e) => { gesehen++; };
             foreach (var c in "chiquita")
             {
                 var taste = (Key)Enum.Parse(typeof(Key), char.ToUpperInvariant(c).ToString());
@@ -47,7 +50,8 @@ static class Program
                 Pumpen();
             }
             bool offen = fenster.OwnedWindows.OfType<ChiquitaChat>().Any();
-            bool soll = ziel != null;
+            bool soll = ziel != null || fall == "direkter Fokus";
+            Console.WriteLine($"   Tasten gesehen: {gesehen}");
             Console.WriteLine($"{(offen == soll ? "OK " : "FEHLER")} {fall}: Chat {(offen ? "offen" : "zu")} (Fokus: {Keyboard.FocusedElement?.GetType().Name})");
             if (offen != soll) fehler++;
             fenster.Close(); Pumpen();
