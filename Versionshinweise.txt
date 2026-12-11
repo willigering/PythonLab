@@ -1,4 +1,10 @@
-PythonLab <Version>0.3.5</Version>
+PythonLab <Version>0.3.6</Version>
+
+- Neue Aufteilung: Das Menü ist standardmäßig eine schmale Symbolleiste, der Arbeitsbereich mit Editor und Ausgabe wird breiter.
+- Die Lektionsliste ist ausgeblendet und öffnet sich über „Lektionen“ in der Aufgabe, nach der Auswahl schließt sie wieder.
+- Die Aufgabenspalte ist schmaler, die Ausführen-Leiste kompakter. Ältere gespeicherte Aufteilungen werden einmal auf die neue Standardaufteilung gesetzt.
+
+PythonLab 0.3.5
 
 - Die Beispiele sind aus den Aufgaben entfernt.
 
