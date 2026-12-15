@@ -182,6 +182,11 @@ M("Fehler", "Taschenrechner", "Das Programm liest eine Rechnung wie „12 + 3“
   "Zerleg die Eingabe in drei Teile und entscheide je nach Rechenzeichen. Den Sonderfall beim Teilen vorher abfangen.",
   ein=[["12 * 3"], ["7 / 2"], ["5 / 0"], ["2 ^ 3"], ["1.5 - 4"]])
 
+M("Rechnen", "Download nach Detmold", "Das Büro in Detmold hat nur eine schlechte DSL-Leitung mit 6 Megabit pro Sekunde. Das Programm liest die Größe einer Datei in Megabyte ein und gibt aus, wie viele Sekunden der Download dauert, auf eine Nachkommastelle gerundet. Die Ausgabe beginnt mit „Dauer:“ und endet mit „Sekunden“.",
+  'mb = float(input("Dateigröße in MB: "))\nsekunden = mb * 8 / 6\nprint(f"Dauer: {sekunden:.1f} Sekunden")\n',
+  "Die Leitung rechnet in Bit, die Datei in Byte. Bring beides auf dieselbe Einheit, dann teilst du.", ein=[["60"], ["3"], ["10"], ["100"], ["0.5"]],
+  falsch=['mb = float(input())\nprint(f"Dauer: {mb / 6:.1f} Sekunden")\n', 'mb = float(input())\nprint(f"Dauer: {mb * 6 / 8:.1f} Sekunden")\n'])
+
 # ================================================================ Schwer
 S("Texte", "Caesar-Verschlüsselung", "Das Programm liest einen Text und eine Verschiebung ein. Jeder Buchstabe von a bis z wird im Alphabet um so viele Stellen weitergeschoben (nach z geht es bei a weiter), die Groß-/Kleinschreibung bleibt erhalten. Alle anderen Zeichen bleiben unverändert. Negative Verschiebungen entschlüsseln.",
   'text = input("Text: ")\nk = int(input("Verschiebung: "))\nergebnis = ""\nfor z in text:\n    if "a" <= z <= "z":\n        ergebnis += chr((ord(z) - 97 + k) % 26 + 97)\n    elif "A" <= z <= "Z":\n        ergebnis += chr((ord(z) - 65 + k) % 26 + 65)\n    else:\n        ergebnis += z\nprint(ergebnis)\n',
